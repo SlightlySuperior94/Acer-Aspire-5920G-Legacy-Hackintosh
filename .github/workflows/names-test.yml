@@ -1,0 +1,28 @@
+name: Names test
+on:
+  push:
+    branches: ['claude/project-thread-mp0ch7']
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with: { path: main, persist-credentials: false }
+      - uses: actions/checkout@v7
+        with: { path: pkg, ref: package, persist-credentials: false }
+      - name: Collect Logs leaves no account name in its zip
+        timeout-minutes: 15
+        run: |
+          sudo sysadminctl -addUser jane -fullName "Jane Appleseed" -password "$(uuidgen)" -home /Users/jane >/dev/null 2>&1 || true
+          sudo createhomedir -c -u jane >/dev/null 2>&1 || true
+          for u in jane "$USER"; do
+            d="/Users/$u/Library/Logs/DiagnosticReports"; sudo mkdir -p "$d"
+            printf 'Process: AspireSMC [1]\nPath: /Users/%s/Applications/AspireSMC.app/Contents/MacOS/AspireSMC\nUser: %s\n' "$u" "$u" | sudo tee "$d/AspireSMC_$(date +%Y-%m-%d-%H%M%S)_$u-MacBook.crash" >/dev/null
+            sudo chown -R "$u" "/Users/$u/Library/Logs"
+          done
+          mkdir logs; EFI5920G_LOG_DEST="$PWD/logs" bash "pkg/Acer Legacy Hackintosh/collect-boot-logs.command" < /dev/null > collect.txt 2>&1 || true
+          tail -5 collect.txt; ls -la logs
+          python3 "main/Source/Package/names_check.py" logs jane appleseed "/Users/$USER"
