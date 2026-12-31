@@ -2,7 +2,7 @@
 """names_check.py ZIP-OR-FOLDER NAME...   looks for account names in what Collect Logs made: file names, text, UTF-16, and
 the archives inside. A NAME with a / in it, such as /Users/jane, is searched as a path. Exit 1 when one is found."""
 import bz2, gzip, io, os, re, sys, tarfile, zipfile
-rx = re.compile('|'.join(r'(?<![A-Za-z0-9])%s(?![A-Za-z0-9])' % re.escape(x) if '/' not in x else re.escape(x) + r'(?![A-Za-z0-9])' for x in sys.argv[2:]).encode(), re.I)
+rx = re.compile('|'.join(r'(?<![A-Za-z0-9])%s(?![A-Za-z0-9])' % re.escape(x) if x[0] != '/' else re.escape(x) + r'(?![A-Za-z0-9])' for x in sys.argv[2:]).encode(), re.I)
 n = bad = 0
 def text(where, b):
     global bad
