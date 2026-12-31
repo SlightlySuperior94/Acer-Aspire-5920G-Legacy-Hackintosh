@@ -18,7 +18,7 @@
 		</data>
 		<key>Resources/collect-boot-logs.command</key>
 		<data>
-		7h0aRwnr6Ddgd+goTN/QpGWomBg=
+		t+f2GfOjrL+OzQmRQM0SsygM2NE=
 		</data>
 		<key>Resources/collect-mediakeys-test.command</key>
 		<data>
@@ -26,15 +26,15 @@
 		</data>
 		<key>Resources/collect-perf.command</key>
 		<data>
-		5e/ZLtbS2FCMf6owvJ0tdNEJWCY=
+		uUuBIVl2/IdmjdV4p195DBZxpRs=
 		</data>
 		<key>Resources/collect-radio-diag.command</key>
 		<data>
-		kypnTrlOuLKHWpghkpn3xxO40pQ=
+		8RnmR6PGdkRvE4H/psF2140Xak8=
 		</data>
 		<key>Resources/collect-trackpad-test.command</key>
 		<data>
-		Cix8UgcYPldaVEeczPCOS3+l6Uk=
+		OA07MTBkd6JeC16Nnag159XdLo4=
 		</data>
 		<key>Resources/tests/clip.bin</key>
 		<data>
@@ -92,11 +92,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			7h0aRwnr6Ddgd+goTN/QpGWomBg=
+			t+f2GfOjrL+OzQmRQM0SsygM2NE=
 			</data>
 			<key>hash2</key>
 			<data>
-			sjU9xh+DxRiWn4Nyd7vwgY47kG1JmNZN7YTrpwkC/k4=
+			CTbMGfgvFr2F4bPQ4ixfnfRgMsBXBA8n9rp0h0nmKMA=
 			</data>
 		</dict>
 		<key>Resources/collect-mediakeys-test.command</key>
@@ -114,33 +114,33 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			5e/ZLtbS2FCMf6owvJ0tdNEJWCY=
+			uUuBIVl2/IdmjdV4p195DBZxpRs=
 			</data>
 			<key>hash2</key>
 			<data>
-			cC0BBwb0ajXAwqpTPlhW/ff4ibeKqNULha/aDaD/oVE=
+			wYTXtX+eSBpE4DCM7GYDeCvUs3jfdNFrr3theHa1WOk=
 			</data>
 		</dict>
 		<key>Resources/collect-radio-diag.command</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			kypnTrlOuLKHWpghkpn3xxO40pQ=
+			8RnmR6PGdkRvE4H/psF2140Xak8=
 			</data>
 			<key>hash2</key>
 			<data>
-			4yKW/GYpACkHH/F5TLdxkSRp8VEgkntS2Vr1oRMetTM=
+			0EgWOtCiWsJTDdnMf+1o5PSEvUS6g4D+KNdEej2m038=
 			</data>
 		</dict>
 		<key>Resources/collect-trackpad-test.command</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			Cix8UgcYPldaVEeczPCOS3+l6Uk=
+			OA07MTBkd6JeC16Nnag159XdLo4=
 			</data>
 			<key>hash2</key>
 			<data>
-			cznQ8lOntWV96O3EgEjJn8GE2SIZGqBhUfikJAv2hc8=
+			vwZToKnOipJYeqtfDINMUkLnLuex7UjYrK1wtupPctw=
 			</data>
 		</dict>
 		<key>Resources/tests/clip.bin</key>

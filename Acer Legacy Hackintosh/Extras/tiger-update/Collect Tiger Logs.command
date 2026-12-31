@@ -240,9 +240,11 @@ rmdir "$E" 2> /dev/null
 
 step "taking out serial numbers, names and addresses"
 # the values to look for: kept outside the bundle, thrown away at the end
-{ id -un; ls /Users | grep -v '^Shared$'
-  # the full name of every account, its first word and its last
-  ls /Users | grep -v '^Shared$' | while read u; do finger -m "$u" | sed -n 's/.*Name: *//p' | head -n 1; done | awk '{ print; print $1; print $NF }'
+{ { id -un; ls /Users; dscl . -list /Users | while read u; do i=`id -u "$u"`; [ "${i:-0}" -ge 500 ] && [ "$i" -lt 4000000000 ] && echo "$u"; done; } | grep -v '^Shared$' | sort -u > "$T/accounts"
+  cat "$T/accounts"
+  # the full name of every account, its first word, its last and the long ones
+  while read u; do finger -m "$u" | sed -n 's/.*Name: *//p' | head -n 1; done < "$T/accounts" | awk '{ print; for (i = 1; i <= NF; i++) if (i == 1 || i == NF || length($i) > 3) print $i }'
+  mount | sed -n 's|^/dev/.* on \(/Volumes/.*\) (.*|\1|p'
   finger "`id -un`" 2> /dev/null | sed -n 's/.*Name: *//p' | head -n 1; hostname; hostname | cut -d. -f1; scutil --get ComputerName; scutil --get LocalHostName
   ifconfig -a | awk '$1 == "ether" || $1 == "lladdr" { print $2 }'
   sed -n -E 's/.*"IOPlatform(SerialNumber|UUID)" = "(.*)".*/\2/p' ioreg.txt
@@ -255,9 +257,11 @@ step "taking out serial numbers, names and addresses"
   "$AP" -I | sed -n 's/^ *SSID: *//p'; root defaults read /Library/Preferences/SystemConfiguration/com.apple.airport.preferences | sed -n 's/.*SSID_STR"* = "*\([^";]*\)"*;.*/\1/p'
 } 2> /dev/null > "$T/values"
 CLEAN='
-BEGIN { open(V, shift @ARGV) or die; while (<V>) { s/\s+$//; s/^\s+//; next if length($_) < 3 || /^(localhost|admin|root|user|test|mac|macbook|tiger|acer|apple|kernel|system|computer|unknown|laptop|laptops|aspire|intel|guest|home|disk|the)(\.local)?$/i; next if /^[0-]+$/;
+BEGIN { %W = map { $_ => 1 } qw(jan feb mar apr jun jul aug sep oct nov dec mon tue wed thu fri ivy sandy ram rom lan pam usb nic bin sierra pascal maxwell kepler iris amber jasper boot power sound driver sleep radio monitor grace grant young king bell stone serial device files file check final share network step names lines removed typed privacy other macintosh imac ace admin administrator acer air amy angel apple archive art aspire bash black blue book bridges bug build builder bus case chip core cpu daemon dad data dell demo desktop dev developer disk don dot ed eve family field fields fox game gateway gray green guest hackintosh hidd home host hp inspiron intel ion jack jenkins jo key kit kernel lab lane laptop latitude library link little local lock log login logs long mac macbook macports main major mark max may me media mini mobile mom music my name net new nobody none office old owner page park pat pc peg phone photo photos pip port precision private pro public ray red root ruby runner sat server service shared short sky small snow start steps student studio sun support sys system tab temp test tester the thinkpad tmp trace travis trip ty unknown update use user users video wall web white wifi will win work xcode xps acer5920g acer8730g 5920g 8730g); $S = "(?:root|daemon|www|nobody|unknown|windowse(?:rver)?|USER|_\\w+|\\d+)";
+	open(V, shift @ARGV) or die; while (<V>) { s/\s+$//; s/^\s+//; next if length($_) < 3 || /^(localhost|macintosh|imac|hackintosh|admin|root|user|test|mac|macbook|tiger|acer|apple|kernel|system|computer|unknown|laptop|laptops|aspire|intel|guest|home|disk|the)(\.local)?$/i; next if /^[0-]+$/ || /^\d{1,3}(?:\.\d{1,3}){0,3}$/;
+	if ($W{lc $_}) { push @c, quotemeta($_); next }      # an everyday word: only as in "Marks-Mac", and by the rules that know where a name stands
 	push @v, quotemeta($_); if (/^[0-9a-f]{1,2}(:[0-9a-f]{1,2}){5,7}$/i) { my $h = join("", map { sprintf("%02x", hex) } split(/:/)); push @v, $h, join("[-:.]?", $h =~ /../g), join("\\s+", $h =~ /../g) } }
-	close V; $r = join("|", sort { length($b) <=> length($a) } @v) }
+	close V; $r = join("|", sort { length($b) <=> length($a) } @v); $c = join("|", @c) }
 next if /sending key [0-9a-f]+=/i;
 s/^([A-Z][a-z][a-z] [ 0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]) \S+ /$1 (computer) /;
 if ($cut) { $cut = 0; s/<(string|data)>[^<]*/<$1>(removed)/ }
@@ -266,6 +270,7 @@ s/("[^"]*(?:serial(?!bsd| ?port|driver|client)|mac-?address|uuid|ssid|bd_?addr|d
 s/^(\s*(?:IOMACAddress|SSID\w*|BSSID\w*)\s*=\s*).*/$1(removed)/;
 s/((?:serial number|processor id|hardware uuid)[^:"=\n]*:\s*).*/$1(removed)/i;
 s/(current wireless network:).*/$1 (removed)/i;
+s/(Link (?:Active|Up|Down)[^"\n]*)".*"( - )[0-9a-f]{12}\b/$1"(network)"$2(address)/i;
 s/(Link (?:Active|Up|Down)[^"\n]*)"[^"\n]*"/$1"(network)"/g;
 s/\b(B?SSID)\b(\s*[:=]?\s*)[^<\s(].*/$1$2(removed)/ unless /"\s*=/;
 s/(GUID\s+)[0-9a-f]{8,16}\b/$1(removed)/gi;
@@ -273,8 +278,20 @@ s/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/(id)/gi;
 s/\b(?:fe80|f[cd][0-9a-f]{2}|[23][0-9a-f]{3}):(?:[0-9a-f]{0,4}:)+[0-9a-f]*/(address)/gi;
 s/(?<![0-9a-f:])(?:[0-9a-f]{1,2}[:-]){5,7}[0-9a-f]{1,2}(?![0-9a-f:])/(address)/gi;
 s/[\w.+-]+\@[\w-]+(?:\.[\w-]+)+/(mail)/g;
-s#/Users/(?!Shared)[^/\s"]+#/Users/(user)#g;
+s/^([-dlbcps][-rwxsStT]{9}[+\@.]?\s+\d+\s+)(?!$S\s)\S+/$1(user)/;
+s/^(?!$S\s)\S+(?=\s+\d+\s+-?[\d.]+\s+-?[\d.]+\s+\d+\s+-?\d+\s+\S{1,4}\s+[RSUITZ])/(user)/;
+s/(\blogin -pf? ?)(?!root\b)[^\s-]\S*/$1(user)/;
+s/\b((?:reboot|shutdown|halt|sleep) by )(?!root:)[^\s:]+(?=:)/$1(user)/; s/(sudo\S*\s+)\S+( : (?:TTY|PWD|HOST)=)/$1(user)$2/; s/(;\s*USER=)(?!root\b)\S+/$1(user)/;
+s/(failures for username: )\S+?(?=\.?\s*$)/$1(user)/;
+s/( for )\S+( \(\/Users\/)/$1(user)$2/;
+s#(crash report written to: )/.*?(?=/Library/Logs/)#$1(home)#;
+s/(\+-o )(?!(?:Apple|EFI|Untitled|Macintosh HD)\b)(?!.*Media\@).*?(\@[0-9a-f,]+\s+<class IOMedia[,>])/$1(disk)$2/;
+s/(hfs mount: enabling extended security on ).*/$1(disk)/; s/(hfs: (?:un)?mounted ).*( on device )/$1(disk)$2/; s/(VH blk \().*\)/$1(disk))/;
+s/(The volume ).*?( (?:appears to be OK|was repaired|could not be|was found corrupt|was modified))/$1(disk)$2/;
+if ($ARGV =~ /profiler/) { $bt = /Bluetooth/ if /^== /; s/^(\s*Name: ).*/$1(removed)/ if $bt }
+s#/Users/(?!Shared\b)[^/\s"):,;]+#/Users/(user)#g;
 s/(?<![A-Za-z0-9])(?:$r)s?(?![A-Za-z0-9])/(removed)/gi if length $r;
+s/(?<![A-Za-z0-9])(?:$c)(?=(?:\x27|\xe2\x80\x99)s\b|s-)/(removed)/gi if length $c;
 if ($ARGV =~ /config[.]plist$/) { $data = 1 if /<data>/; if ($data) { s/\((?:removed|address|id)\)/AAAA/g } $data = 0 if /<\/data>/ }
 print;'
 echo "accounts on this system: `ls /Users | grep -v -c '^Shared$'` (their names are taken out)" >> collector.txt
@@ -283,16 +300,16 @@ find . -type f ! -name '*.png' -print > "$T/files"
 while read f; do
 	if LC_ALL=C perl -ne "$CLEAN" "$T/values" "$f" > "$T/clean" 2>> "$T/clean.err"; then cat "$T/clean" > "$f"; else rm -f "$f"; bad=$((bad + 1)); echo "left out, it could not be cleaned: $f" >> collector.txt; fi
 done < "$T/files"
-for f in crashes/* tiger-*/crashes/*; do n=`echo "$f" | sed "s/\`id -un\`/user/g"`; [ "$f" = "$n" ] || mv "$f" "$n"; done
 
 step "packing"
-ls -lR . > files.txt
+ls -lnR . > files.txt      # numbers, no names of accounts
 O=/Users/Shared; [ -w $O ] || O="$HOME/Desktop"
 cd "$T"
-if zip -r -q "$N.zip" "$N" 2> /dev/null && [ -s "$N.zip" ]; then Z="$N.zip"; else tar -czf "$N.tgz" "$N"; Z="$N.tgz"; fi
+if zip -r -q "$N.zip" "$N" 2> /dev/null && [ -s "$N.zip" ]; then Z="$N.zip"; else tar --numeric-owner -czf "$N.tgz" "$N" 2> /dev/null || tar -czf "$N.tgz" "$N"; Z="$N.tgz"; fi
 if cp "$Z" "$O/$Z" && cmp -s "$Z" "$O/$Z"; then
 	chmod 644 "$O/$Z"; C=''; case $SELF in /Volumes/*) [ -w "$SELF" ] && cp "$Z" "$SELF/$Z" 2> /dev/null && cmp -s "$Z" "$SELF/$Z" && C=1 ;; esac; v=`diskutil info / 2> /dev/null | sed -n 's/^ *Volume Name: *//p'`
 	echo; echo "Done. The logs are in one file:"; echo "  $O/$Z"; [ -z "$C" ] || { echo "and once more beside this command:"; echo "  $SELF/$Z"; }; echo
 	[ -n "$OFF" ] || echo "To get them from another system on this laptop: open the disk \"${v:-you started from}\", then Users, then `echo "$O" | sed 's|^/Users/||; s|/|, then |g'`."
+	echo "The pictures in its folder \"screens\" show your whole screen, so look at them before you send the file."
 	finish; open "$O"
 else echo; echo "The logs could not be saved in $O (is the disk full?)."; finish; exit 1; fi
