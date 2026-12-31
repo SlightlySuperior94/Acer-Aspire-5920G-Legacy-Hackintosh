@@ -9,14 +9,20 @@ OLD, NEW = b'For the Aspire 5920G and 155 more laptops, Mac OS X 10.4 to macOS %
 SETUP = 'Install Acer EFI.app', 'Apple Silicon/Install Acer EFI.app'
 
 
+def add(C, d):
+    """New files of folder d into the list of the bundle; reseal.seal fills in the hashes."""
+    cr = J(C, '_CodeSignature/CodeResources'); pl = plistlib.load(open(cr, 'rb'))
+    for f in sorted(os.listdir(J(C, d))): pl['files'][d + '/' + f] = b''; pl['files2'][d + '/' + f] = {'hash': b'', 'hash2': b''}
+    open(cr, 'wb').write(plistlib.dumps(pl))
+
+
 def run(out):
-    """Before the bundles are sealed again: reseal.seal fills in the hashes."""
+    """Before the bundles are sealed again."""
     for a in APPS:
-        C = J(out, a, 'Contents'); cr = J(C, '_CodeSignature/CodeResources'); pl = plistlib.load(open(cr, 'rb'))
+        C = J(out, a, 'Contents')
         shutil.copytree(J(out, 'tests'), J(C, 'Resources/tests'), dirs_exist_ok=True)
-        for f in sorted(os.listdir(J(C, 'Resources/tests'))):
-            pl['files']['Resources/tests/' + f] = b''; pl['files2']['Resources/tests/' + f] = {'hash': b'', 'hash2': b''}
-        open(cr, 'wb').write(plistlib.dumps(pl))
+        add(C, 'Resources/tests')
+        if '.prefPane/' in a: add(J(out, a.split('/Contents/')[0], 'Contents'), a.split('/Contents/', 1)[1] + '/Contents/Resources/tests')   # the pane lists the files of the app inside it too
     n = 0
     for a in SETUP:
         p = J(out, a, 'Contents/MacOS/InstallAcerEFI'); d = open(p, 'rb').read(); k = d.count(OLD); assert k, a
