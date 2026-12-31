@@ -1,0 +1,101 @@
+name: Download
+# Checks the finished package (branch "package") on a Mac, zips it, and puts the zip on the release that was published.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths-ignore: ['**.md', 'images/**', 'Set-ups/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: download-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  ZIP: Acer-Legacy-Hackintosh-1.0.zip
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: { path: main, persist-credentials: false }
+      - uses: actions/checkout@v7
+        with: { path: package, ref: package, persist-credentials: false }
+      - name: Zip that old Mac OS X can open too
+        run: |
+          python3 "main/Source/Package/make_zip.py" "package/Acer Legacy Hackintosh" "$ZIP"
+          sha256sum "$ZIP" | tee "$ZIP.sha256"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: zip
+          path: |
+            ${{ env.ZIP }}
+            ${{ env.ZIP }}.sha256
+          compression-level: 0
+          retention-days: 5
+  mac:
+    needs: zip
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: { path: main, persist-credentials: false }
+      - uses: actions/download-artifact@v8
+        with: { name: zip }
+      - name: Unpack the way a double-click does
+        run: |
+          shasum -a 256 -c "$ZIP.sha256"
+          mkdir pkg && ditto -xk "$ZIP" pkg && ls -la "pkg/Acer Legacy Hackintosh"
+      - name: Signatures of the apps
+        run: |
+          cd "pkg/Acer Legacy Hackintosh"; bad=0
+          while IFS= read -r a; do
+            if codesign --verify --deep --strict "$a" 2>err.txt; then echo "ok    $a"; else echo "FAULT $a: $(head -1 err.txt)"; bad=1; fi
+          done < <(find . \( -name '*.app' -o -name '*.prefPane' \) -prune); rm -f err.txt
+          exit $bad
+      - name: Get The Missing Parts.command
+        run: |
+          cd "pkg/Acer Legacy Hackintosh"
+          bash "Get The Missing Parts.command" < /dev/null
+          test -f EFI/OC/Drivers/HfsPlusLegacy.efi
+          test -d SIERRA-TAHOE/EFI/OC/Kexts/telemetrap.kext
+      - name: OpenCore's own check of every set-up
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download 1.0.8 -R acidanthera/OpenCorePkg -p 'OpenCore-1.0.8-RELEASE.zip' -D oc && ditto -xk oc/*.zip oc/x
+          python3 "main/Source/Package/ocv.py" "pkg/Acer Legacy Hackintosh" oc/x/Utilities/ocvalidate/ocvalidate | tail -5
+      - name: The apps open
+        run: |
+          cd "pkg/Acer Legacy Hackintosh"; mkdir "$RUNNER_TEMP/windows"; bad=0
+          for a in "Install Acer EFI.app" "USB Installer Maker.app" "Extras/Legacy Software Update.app" "Extras/Collect Logs.app" "Extras/AspireSMC.app"; do
+            exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$a/Contents/Info.plist")
+            open "$a"; sleep 8
+            screencapture -x "$RUNNER_TEMP/windows/$exe.png" || true
+            if pgrep -f "/$exe" >/dev/null; then echo "open: $a"; else echo "NOT open: $a"; bad=1; fi
+            pkill -f "/$exe" || true; sleep 1
+          done
+          exit $bad
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: windows
+          path: ${{ runner.temp }}/windows
+          retention-days: 5
+  release:
+    needs: [zip, mac]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: zip }
+      - name: Put the zip on the published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: v1.0
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then gh release upload "$TAG" "$ZIP" "$ZIP.sha256" --clobber
+          else echo "$TAG is not published yet. Publishing it starts this again."; fi

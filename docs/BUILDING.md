@@ -20,6 +20,7 @@ You don't need any of this to use the download. It is for people who want to rea
 | `Source/ACPI` | The ACPI tables, as `.dsl` |
 | `Source/Apps` | The apps and the settings pane, in plain C on the Objective-C runtime |
 | `Source/Package` | The programs that made the public download out of our own package |
+| Branch [`package`](https://github.com/SlightlySuperior94/Acer-Aspire-5920G-Legacy-Hackintosh/tree/package) | The download, unpacked |
 | `Set-ups` | The main OpenCore configs, to read without the download |
 
 SMC8730G, BCM5764M and the tables of the 8730G are in the [8730G repository](https://github.com/SlightlySuperior94/Acer-Aspire-8730G-Legacy-Hackintosh).
@@ -46,9 +47,11 @@ Each `build.sh` begins with a comment that says what comes out and what it needs
 
 ## Making the download yourself
 
-`Source/Package/make_public.py` takes our full package and leaves out what may not be passed on: it removes the parts, switches off the entries that use them, writes the list that `Get The Missing Parts.command` works from, puts neutral serial numbers in, and signs the changed apps again. It needs that full package, which isn't public, so you can read it but not run it from scratch. To change the download, unpack the zip, change what you like, and check it:
+`Source/Package/make_public.py` takes our full package and leaves out what may not be passed on: it removes the parts, switches off the entries that use them, writes the list that `Get The Missing Parts.command` works from, puts neutral serial numbers in, and signs the changed apps again. It needs that full package, which isn't public, so you can read it but not run it from scratch. To change the download, take the branch `package`, change what you like, and check it:
 
 ```
 python3 ocv.py "Acer Legacy Hackintosh" /path/to/ocvalidate
 python3 make_zip.py "Acer Legacy Hackintosh" out.zip
 ```
+
+GitHub then does the rest by itself: [`.github/workflows/download.yml`](../.github/workflows/download.yml) zips the branch `package`, checks the signatures, the fetch command, every set-up and the apps on a Mac, and puts the zip on the release.
