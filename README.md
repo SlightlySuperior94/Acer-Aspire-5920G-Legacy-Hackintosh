@@ -42,7 +42,7 @@ The same download also has the set-ups for the **Aspire 8730G**. Its own pages a
 | <img src="images/aspiresmc.png" width="40"> **AspireSMC** | Menu bar app: processor, graphics, battery, fan, temperatures, network, Keep Awake, AirPods, on-screen displays |
 | <img src="images/pane.png" width="40"> **AspireSMC settings pane** | Fan, battery, keyboard and trackpad, sound, webcam, displays and Wi-Fi in one place |
 | <img src="images/legacy-software-update.png" width="40"> **Legacy Software Update** | Apple's update catalogue for old systems as a simple list |
-| <img src="images/collect-logs.png" width="40"> **Collect Logs** | One zip with everything needed to find a fault |
+| <img src="images/collect-logs.png" width="40"> **Collect Logs** | One zip with everything needed to find a fault. Look through it before you share it |
 | **[BIOS tools](docs/BIOS-TOOLS.md)** | Change BIOS settings from Mac OS X, save a copy of the BIOS and everything else about the laptop, and look inside a BIOS |
 | **EFI** | OpenCore 1.0.8 with OpenDuet for this laptop's BIOS, and 318 ready set-ups that all pass OpenCore's own check |
 
@@ -147,7 +147,7 @@ The finished drivers and apps are in the download on the [Releases page](../../r
 
 ## Help and contributions
 
-Open an [issue](../../issues) and say which system, which processor and which Wi-Fi card you have, and what you changed. A zip from **Collect Logs** helps most, but look through it before you put it on the internet: it is made to leave out serial numbers and network names, and you should still check.
+Open an [issue](../../issues) and say which system, which processor and which Wi-Fi card you have, and what you changed. A zip from **Collect Logs** helps most, but look through it first. It is made to leave out serial numbers and network names, and you should still check. In 1.0 **the names of the accounts on your Mac are still in it**, in folder paths such as `/Users/name` and in file names. Replace them before the zip goes on the internet.
 
 The most useful reports right now: Snow Leopard 10.6.8, anything on 10.12 or newer, and a 5920 with Intel or Radeon graphics.
 
