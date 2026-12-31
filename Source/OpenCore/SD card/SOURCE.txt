@@ -1,0 +1,3 @@
+EDK2 edk2-stable202511 (tianocore/edk2, tag commit 46548b1a), BSD-2-Clause-Patent.
+MdeModulePkg/Bus/Pci/SdMmcPciHcDxe (standard SDHCI 1.0-4.x PCI host, class 0805) + MdeModulePkg/Bus/Sd/SdDxe (SD memory card block I/O).
+Built 10 Dec 2026 in the cloud: BaseTools + `build -p MdeModulePkg/MdeModulePkg.dsc -m <inf> -a X64|IA32 -t GCC5 -b RELEASE`, unmodified source.

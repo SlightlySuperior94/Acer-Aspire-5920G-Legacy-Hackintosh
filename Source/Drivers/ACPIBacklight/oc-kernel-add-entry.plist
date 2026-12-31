@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Arch</key>
+	<string>i386</string>
+	<key>BundlePath</key>
+	<string>ACPIBacklight-Leopard.kext</string>
+	<key>Comment</key>
+	<string>Brightness slider and Fn-key sync on 10.5 (Darwin 9, i386). Attaches to PNLF (SSDT-BKLT). The 10.6+ ACPIBacklight entry stays x86_64, 10.0.0-15.99.99.</string>
+	<key>Enabled</key>
+	<true/>
+	<key>ExecutablePath</key>
+	<string>Contents/MacOS/ACPIBacklight</string>
+	<key>MaxKernel</key>
+	<string>9.99.99</string>
+	<key>MinKernel</key>
+	<string>9.0.0</string>
+	<key>PlistPath</key>
+	<string>Contents/Info.plist</string>
+</dict>
+</plist>

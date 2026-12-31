@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string>Acer5920GMonitor</string>
+	<key>CFBundleIconFile</key>
+	<string>Acer5920G.icns</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.acer5920g.monitor</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>AspireSMC</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>3.4.45</string>
+	<key>CFBundleVersion</key>
+	<string>3.4.45</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>10.6.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>AspireSMC sends its AirPods notices to Growl when Growl is running, and pauses iTunes or Music when an AirPod comes out or the AirPods disconnect.</string>
+	<key>NSAppSleepDisabled</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>AcerBuildFlavour</key>
+	<string>release</string><!-- AcerBuildFlavour -->
+</dict>
+</plist>

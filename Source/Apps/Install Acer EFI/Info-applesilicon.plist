@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string>InstallAcerEFI</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.acer5920g.installer.applesilicon</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Install Acer EFI</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.9.9.57</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>2.9.9.57</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>11.0.0</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>The EFI folder (EFI-5920G-READY) is read from here to install OpenCore on the disk or stick you choose.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>The EFI folder (EFI-5920G-READY) is read from here to install OpenCore on the disk or stick you choose.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>The EFI folder (EFI-5920G-READY) is read from here to install OpenCore on the disk or stick you choose. USB Installer Maker also keeps macOS downloads in Downloads/5920G-macOS-installers.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>Needed when the EFI folder or an installer image is on a network share.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Install Acer EFI tells Growl, when Growl is running, that a job has finished. Restart Now asks the system to restart.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>Needed to write OpenCore and the installer to the USB stick you choose, and to check it afterwards.</string>
+	<key>NSRequiresAquaSystemAppearance</key>
+	<false/>
+	<key>NSSupportsAutomaticGraphicsSwitching</key>
+	<true/>
+	<key>LSArchitecturePriority</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>AcerBuildFlavour</key>
+	<string>release</string><!-- AcerBuildFlavour -->
+</dict>
+</plist>
