@@ -18,6 +18,7 @@ lines() {      # lines USER HOST: how the systems write a name into their logs
         printf 'Dec 31 1%s:08:07 %s loginwindow[243]: configured autologin for %s\n' $i "$2" "$1"
         printf 'Dec 31 1%s:09:07 %s Installer[460]: Agent for %s (501), mail %s@example.com\n' $i "$2" "$1" "$1"
         printf 'Dec 31 1%s:10:07 %s login[310]: USER_PROCESS: 310 ttys000 user %s\n' $i "$2" "$1"
+        printf 'Dec 31 1%s:10:27 %s service[351]: ./postinstall: + create_user %s buildmac %s\n' $i "$2" "$1" "$1"
         printf 'Dec 31 1%s:11:07 %s kernel[0]: AppleBCM VoodooSDHC: bus mark ok, max clock 50 MHz, long wait\n' $i "$2"
     done
 }
@@ -40,6 +41,6 @@ for t in collect-ethernet-diag.command Extras/collect-sd-diag.command; do HOME="
 ls -la small/Desktop; [ "$(ls small/Desktop | wc -l)" -ge 2 ] || { echo "A report tool made no report."; exit 1; }
 if ! grep -q 'bus mark ok, max clock 50 MHz, long wait' small/Desktop/*; then echo "An everyday word was taken for a name:"; grep -h 'clock 50 MHz' small/Desktop/* | head -3; exit 1; fi
 cp small/Desktop/* logs/
-everyday() { for u in "$@"; do printf '%s\n' "/Users/$u" "by $u" "user: $u" "user $u" "for $u" "autologin for $u" "$u :" "$u@example.com"; done; }      # an everyday word counts only where a name stands
+everyday() { for u in "$@"; do printf '%s\n' "/Users/$u" "by $u" "user: $u" "user $u" "for $u" "autologin for $u" "create_user $u" "buildmac $u" "$u :" "$u@example.com"; done; }      # an everyday word counts only where a name stands
 IFS='
 '; python3 "$here/names_check.py" logs jane janes mary marys appleseed marks "Mark Long" $(everyday mark "$me")
