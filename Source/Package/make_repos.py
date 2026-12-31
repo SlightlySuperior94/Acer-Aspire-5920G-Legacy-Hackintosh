@@ -74,4 +74,7 @@ for f in ('make_public.py', 'parts_data.py', 'icons.py', 'reseal.py', 'fixes.py'
 F = J(os.path.dirname(os.path.abspath(__file__)), 'files')
 shutil.copytree(F, J(A, 'Source/Package/files'), ignore=shutil.ignore_patterns('LICENSES'))
 for X in (A, B): shutil.copytree(J(F, 'LICENSES'), J(X, 'LICENSES'))
+# BIOS tools: ours only, no Acer or Phoenix file (bios/, checked by hand)
+H = os.path.dirname(os.path.abspath(__file__))
+for X, d in ((A, '5920g'), (B, '8730g')): shutil.copytree(J(H, 'bios', d), J(X, 'BIOS-tools'), ignore=shutil.ignore_patterns('__pycache__', '*.efi', '*.obj'))
 print(dict(stat))

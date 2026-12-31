@@ -9,6 +9,7 @@ Mac OS X 10.4 Tiger to macOS 26 Tahoe on a laptop from 2007, with OpenCore, our 
 <p align="center">
 <a href="../../releases/latest"><b>Download</b></a> ·
 <a href="docs/INSTALL.md">Install guide</a> ·
+<a href="docs/BIOS-TOOLS.md">BIOS tools</a> ·
 <a href="docs/NOT-INCLUDED.md">Not included</a> ·
 <a href="docs/TROUBLESHOOTING.md">Troubleshooting</a> ·
 <a href="docs/BUILDING.md">Sources and building</a> ·
@@ -42,6 +43,7 @@ The same download also has the set-ups for the **Aspire 8730G**. Its own pages a
 | <img src="images/pane.png" width="40"> **AspireSMC settings pane** | Fan, battery, keyboard and trackpad, sound, webcam, displays and Wi-Fi in one place |
 | <img src="images/legacy-software-update.png" width="40"> **Legacy Software Update** | Apple's update catalogue for old systems as a simple list |
 | <img src="images/collect-logs.png" width="40"> **Collect Logs** | One zip with everything needed to find a fault |
+| **[BIOS tools](docs/BIOS-TOOLS.md)** | Change BIOS settings from Mac OS X, save a copy of the BIOS and everything else about the laptop, and look inside a BIOS |
 | **EFI** | OpenCore 1.0.8 with OpenDuet for this laptop's BIOS, and 318 ready set-ups that all pass OpenCore's own check |
 
 The apps run on every system from 10.4 to 26, on Intel. There are separate copies of USB Installer Maker and Install Acer EFI for M-series Macs.
