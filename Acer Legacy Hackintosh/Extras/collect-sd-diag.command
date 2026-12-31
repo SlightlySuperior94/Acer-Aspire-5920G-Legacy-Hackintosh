@@ -24,9 +24,26 @@ priv() {
 		-e 's/(Setting (HW_)?(SSN|MLB|system-id) )[^ ]*([^ ]{4})/\1…\4/g' \
 		-e 's/(:(ROM|MLB|SSN|SystemSerialNumber|system-id|HW_ROM|HW_MLB|HW_SSN)[[:cntrl:]]).*/\1REDACTED/'
 }
-priv_file() { priv < "$1" > "$1.p" 2>/dev/null && [ -s "$1.p" ] && mv "$1.p" "$1"; rm -f "$1.p"; }
+# cp47a: no names of people: every account is user1, user2 ... (its short name, its full name and their words), the computer
+# is This-Laptop, also in the host column of the system log. "admin" and the like stay
+people() {
+	PN=$({ dscl . -list /Users UniqueID 2>/dev/null | awk '$2 >= 501 && $2 < 4000000000 && $1 !~ /^_/ { print $2, $1 }' | sort -n | while read -r i u; do n=$((${n:-0} + 1))
+			printf '%s\tuser%s\n' "$u" $n
+			dscl . -read "/Users/$u" RealName 2>/dev/null | sed -n 's/^RealName: *\(..*\)$/\1/p; /^RealName: *$/{n;s/^ *//p;}' | head -n 1 | awk -v n=$n '{ print $0 "\tuser" n; print $1 "\tuser" n; print $NF "\tuser" n }'; done
+		for h in "$(hostname 2>/dev/null)" "$(scutil --get ComputerName 2>/dev/null)" "$(scutil --get LocalHostName 2>/dev/null)"; do [ -n "$h" ] && printf '%s\tThis-Laptop\n%s\tThis-Laptop\n' "$h" "${h%%.*}"; done
+	} | awk -F '\t' 'length($1) > 2 && tolower($1) !~ /^(localhost|admin|administrator|root|user[0-9]*|test|guest|home|mac|macbook|macbook pro|laptop|acer|aspire|apple|intel|kernel|system|computer|unknown|the)([.]local)?$/ && !s[$1]++ { print length($1) "\t" $0 }' | sort -rn | cut -f2-)
+	export PN
+	LC_ALL=C sed -E 's/^([A-Z][a-z][a-z] [ 0-9][0-9] [0-9]{2}:[0-9]{2}:[0-9]{2}) [^ ]+ /\1 This-Laptop /' | LC_ALL=C awk '
+	BEGIN { c = split(ENVIRON["PN"], q, "\n"); for (i = 1; i <= c; i++) { t = index(q[i], "\t"); if (t > 3) { V[++n] = tolower(substr(q[i], 1, t - 1)); R[n] = substr(q[i], t + 1) } } }
+	{ for (i = 1; i <= n; i++) { b = $0; l = tolower(b); if (!index(l, V[i])) continue
+		o = ""; p = ""; z = length(V[i]); while (j = index(l, V[i])) { if (j > 1) p = substr(l, j - 1, 1); a = substr(l, j + z, 1); if (a == "s") a = substr(l, j + z + 1, 1)
+			if (p a ~ /[a-z0-9]/) { o = o substr(b, 1, j); p = substr(l, j, 1); k = j + 1 } else { o = o substr(b, 1, j - 1) R[i]; p = substr(l, j + z - 1, 1); k = j + z }
+			b = substr(b, k); l = substr(l, k) }
+		$0 = o b } print }'
+}
+priv_file() { priv < "$1" | people > "$1.p" 2>/dev/null && [ -s "$1.p" ] && mv "$1.p" "$1"; rm -f "$1.p"; }
 {
-echo "### system"; sw_vers; uname -a; date
+echo "### system"; sw_vers; uname -srvm; date
 echo; echo "### kext"; kextstat | egrep -i 'sdhc|storage|IOPCI'
 echo; echo "### Ricoh functions (09.0-09.4): driver attached? BARs?"
 ioreg -lw0 -c IOPCIDevice | egrep -i '\+-o |"(vendor-id|device-id|class-code|assigned-addresses|IOName)"' | egrep -i -A6 '\+-o .*(pci1180|SDHC|SD@|MMC|Memory|xD)'

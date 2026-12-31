@@ -240,7 +240,10 @@ rmdir "$E" 2> /dev/null
 
 step "taking out serial numbers, names and addresses"
 # the values to look for: kept outside the bundle, thrown away at the end
-{ id -un; ls /Users | grep -v '^Shared$'; finger "`id -un`" 2> /dev/null | sed -n 's/.*Name: *//p' | head -n 1; hostname; hostname | cut -d. -f1; scutil --get ComputerName; scutil --get LocalHostName
+{ id -un; ls /Users | grep -v '^Shared$'
+  # the full name of every account, its first word and its last
+  ls /Users | grep -v '^Shared$' | while read u; do finger -m "$u" | sed -n 's/.*Name: *//p' | head -n 1; done | awk '{ print; print $1; print $NF }'
+  finger "`id -un`" 2> /dev/null | sed -n 's/.*Name: *//p' | head -n 1; hostname; hostname | cut -d. -f1; scutil --get ComputerName; scutil --get LocalHostName
   ifconfig -a | awk '$1 == "ether" || $1 == "lladdr" { print $2 }'
   sed -n -E 's/.*"IOPlatform(SerialNumber|UUID)" = "(.*)".*/\2/p' ioreg.txt
   perl -0777 -ne 'while (/<key>(?:MLB|SystemSerialNumber|SystemUUID|ROM|ChassisSerialNumber|BoardSerialNumber)<\/key>\s*<(?:string|data)>\s*([^<]*?)\s*</g) { print "$1\n" }' opencore/config.plist
@@ -252,10 +255,11 @@ step "taking out serial numbers, names and addresses"
   "$AP" -I | sed -n 's/^ *SSID: *//p'; root defaults read /Library/Preferences/SystemConfiguration/com.apple.airport.preferences | sed -n 's/.*SSID_STR"* = "*\([^";]*\)"*;.*/\1/p'
 } 2> /dev/null > "$T/values"
 CLEAN='
-BEGIN { open(V, shift @ARGV) or die; while (<V>) { s/\s+$//; s/^\s+//; next if length($_) < 3 || /^(localhost|admin|root|user|test|mac|macbook|tiger|acer|apple|kernel|system|computer|unknown)(\.local)?$/i; next if /^[0-]+$/;
+BEGIN { open(V, shift @ARGV) or die; while (<V>) { s/\s+$//; s/^\s+//; next if length($_) < 3 || /^(localhost|admin|root|user|test|mac|macbook|tiger|acer|apple|kernel|system|computer|unknown|laptop|laptops|aspire|intel|guest|home|disk|the)(\.local)?$/i; next if /^[0-]+$/;
 	push @v, quotemeta($_); if (/^[0-9a-f]{1,2}(:[0-9a-f]{1,2}){5,7}$/i) { my $h = join("", map { sprintf("%02x", hex) } split(/:/)); push @v, $h, join("[-:.]?", $h =~ /../g), join("\\s+", $h =~ /../g) } }
 	close V; $r = join("|", sort { length($b) <=> length($a) } @v) }
 next if /sending key [0-9a-f]+=/i;
+s/^([A-Z][a-z][a-z] [ 0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]) \S+ /$1 (computer) /;
 if ($cut) { $cut = 0; s/<(string|data)>[^<]*/<$1>(removed)/ }
 $cut = 1 if /<key>(MLB|SystemSerialNumber|SystemUUID|ROM|ChassisSerialNumber|BoardSerialNumber|BoardAssetTag|ChassisAssetTag|SystemSKUNumber)<\/key>\s*$/;
 s/("[^"]*(?:serial(?!bsd| ?port|driver|client)|mac-?address|uuid|ssid|bd_?addr|deviceaddress|smbios|(?<!sub)system-id|asset|msdm)[^"]*"\s*=\s*)("[^"]*"|<[^>]*>|\{[^}]*\}|[^,}\n]+)/$1(removed)/gi unless /IOClass|CFBundle|"IOProviderClass"/;
@@ -270,9 +274,10 @@ s/\b(?:fe80|f[cd][0-9a-f]{2}|[23][0-9a-f]{3}):(?:[0-9a-f]{0,4}:)+[0-9a-f]*/(addr
 s/(?<![0-9a-f:])(?:[0-9a-f]{1,2}[:-]){5,7}[0-9a-f]{1,2}(?![0-9a-f:])/(address)/gi;
 s/[\w.+-]+\@[\w-]+(?:\.[\w-]+)+/(mail)/g;
 s#/Users/(?!Shared)[^/\s"]+#/Users/(user)#g;
-s/(?<![A-Za-z0-9])(?:$r)(?![A-Za-z0-9])/(removed)/gi if length $r;
+s/(?<![A-Za-z0-9])(?:$r)s?(?![A-Za-z0-9])/(removed)/gi if length $r;
 if ($ARGV =~ /config[.]plist$/) { $data = 1 if /<data>/; if ($data) { s/\((?:removed|address|id)\)/AAAA/g } $data = 0 if /<\/data>/ }
 print;'
+echo "accounts on this system: `ls /Users | grep -v -c '^Shared$'` (their names are taken out)" >> collector.txt
 bad=0
 find . -type f ! -name '*.png' -print > "$T/files"
 while read f; do

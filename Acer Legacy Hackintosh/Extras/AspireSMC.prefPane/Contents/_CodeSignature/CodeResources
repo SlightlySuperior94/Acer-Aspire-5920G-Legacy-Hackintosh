@@ -14,7 +14,7 @@
 		</data>
 		<key>Resources/Collect Logs.app/Contents/MacOS/CollectLogs</key>
 		<data>
-		BKwY9A1UA2zDW4qdR6pvN6TZnVs=
+		H6CfSkjPofz9sOcfJDngMFFESfk=
 		</data>
 		<key>Resources/Collect Logs.app/Contents/PkgInfo</key>
 		<data>
@@ -34,7 +34,7 @@
 		</data>
 		<key>Resources/Collect Logs.app/Contents/Resources/collect-boot-logs.command</key>
 		<data>
-		WZCBAHGthAXe6hI8yl1FjhRyCh0=
+		7h0aRwnr6Ddgd+goTN/QpGWomBg=
 		</data>
 		<key>Resources/Collect Logs.app/Contents/Resources/collect-mediakeys-test.command</key>
 		<data>
@@ -42,15 +42,15 @@
 		</data>
 		<key>Resources/Collect Logs.app/Contents/Resources/collect-perf.command</key>
 		<data>
-		aezPym3VuYQrUnitBQFedhjbIJI=
+		5e/ZLtbS2FCMf6owvJ0tdNEJWCY=
 		</data>
 		<key>Resources/Collect Logs.app/Contents/Resources/collect-radio-diag.command</key>
 		<data>
-		TASJwrkqCSrcqrXp2vn5FNApSps=
+		kypnTrlOuLKHWpghkpn3xxO40pQ=
 		</data>
 		<key>Resources/Collect Logs.app/Contents/Resources/collect-trackpad-test.command</key>
 		<data>
-		wae0CHE418im0d6wPRzzfRS10i8=
+		Cix8UgcYPldaVEeczPCOS3+l6Uk=
 		</data>
 		<key>Resources/Collect Logs.app/Contents/Resources/tests/clip.bin</key>
 		<data>
@@ -70,7 +70,7 @@
 		</data>
 		<key>Resources/Collect Logs.app/Contents/_CodeSignature/CodeResources</key>
 		<data>
-		+oe8RPBkfKlJO4JrGSndWyqVa8k=
+		+6MUOnxZ9N+vUy1tBG8KQr2wkmU=
 		</data>
 		<key>Resources/Lap-a4720g-dark.icns</key>
 		<data>
@@ -1162,7 +1162,7 @@
 		</data>
 		<key>Resources/collect-boot-logs.command</key>
 		<data>
-		WZCBAHGthAXe6hI8yl1FjhRyCh0=
+		7h0aRwnr6Ddgd+goTN/QpGWomBg=
 		</data>
 		<key>Resources/collect-mediakeys-test.command</key>
 		<data>
@@ -1170,15 +1170,15 @@
 		</data>
 		<key>Resources/collect-perf.command</key>
 		<data>
-		aezPym3VuYQrUnitBQFedhjbIJI=
+		5e/ZLtbS2FCMf6owvJ0tdNEJWCY=
 		</data>
 		<key>Resources/collect-radio-diag.command</key>
 		<data>
-		TASJwrkqCSrcqrXp2vn5FNApSps=
+		kypnTrlOuLKHWpghkpn3xxO40pQ=
 		</data>
 		<key>Resources/collect-trackpad-test.command</key>
 		<data>
-		wae0CHE418im0d6wPRzzfRS10i8=
+		Cix8UgcYPldaVEeczPCOS3+l6Uk=
 		</data>
 		<key>Resources/kernel-leak-check.command</key>
 		<data>
@@ -1242,11 +1242,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			BKwY9A1UA2zDW4qdR6pvN6TZnVs=
+			H6CfSkjPofz9sOcfJDngMFFESfk=
 			</data>
 			<key>hash2</key>
 			<data>
-			UZYKXQaroV3Ig/Zp1oYmP9R5wnWHJntvkfx451CFlT0=
+			zLGXMStVy72ekqyYFnDj7/Qm2CZGFUNp/UlokWw4mZQ=
 			</data>
 		</dict>
 		<key>Resources/Collect Logs.app/Contents/PkgInfo</key>
@@ -1297,11 +1297,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			WZCBAHGthAXe6hI8yl1FjhRyCh0=
+			7h0aRwnr6Ddgd+goTN/QpGWomBg=
 			</data>
 			<key>hash2</key>
 			<data>
-			GPb35QKdFnHKxuQLRmro99IsMDcOcpagRs94CkEwRnM=
+			sjU9xh+DxRiWn4Nyd7vwgY47kG1JmNZN7YTrpwkC/k4=
 			</data>
 		</dict>
 		<key>Resources/Collect Logs.app/Contents/Resources/collect-mediakeys-test.command</key>
@@ -1319,33 +1319,33 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			aezPym3VuYQrUnitBQFedhjbIJI=
+			5e/ZLtbS2FCMf6owvJ0tdNEJWCY=
 			</data>
 			<key>hash2</key>
 			<data>
-			w3XTI726r/4ZHKYjYKGL/7QtWAzVrB6x1UQNrFzNVSk=
+			cC0BBwb0ajXAwqpTPlhW/ff4ibeKqNULha/aDaD/oVE=
 			</data>
 		</dict>
 		<key>Resources/Collect Logs.app/Contents/Resources/collect-radio-diag.command</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			TASJwrkqCSrcqrXp2vn5FNApSps=
+			kypnTrlOuLKHWpghkpn3xxO40pQ=
 			</data>
 			<key>hash2</key>
 			<data>
-			Bku1wDFWiaBzm0UMukbGuVAVfWRZmlgWqYV3MTMeCNc=
+			4yKW/GYpACkHH/F5TLdxkSRp8VEgkntS2Vr1oRMetTM=
 			</data>
 		</dict>
 		<key>Resources/Collect Logs.app/Contents/Resources/collect-trackpad-test.command</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			wae0CHE418im0d6wPRzzfRS10i8=
+			Cix8UgcYPldaVEeczPCOS3+l6Uk=
 			</data>
 			<key>hash2</key>
 			<data>
-			CvSLxpjSDY9N0U9xftFjERPp1Y+Yw7vn2pdZT6C9nvo=
+			cznQ8lOntWV96O3EgEjJn8GE2SIZGqBhUfikJAv2hc8=
 			</data>
 		</dict>
 		<key>Resources/Collect Logs.app/Contents/Resources/tests/clip.bin</key>
@@ -1396,11 +1396,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			+oe8RPBkfKlJO4JrGSndWyqVa8k=
+			+6MUOnxZ9N+vUy1tBG8KQr2wkmU=
 			</data>
 			<key>hash2</key>
 			<data>
-			6mTnQFWBORpZNTrqdp2gxqbhQGsC6eKXhdRaXKL+wGk=
+			aksz3YLCKPyu/nsCoflGHI+PjCcp172Hx4Tn5hl/0Ss=
 			</data>
 		</dict>
 		<key>Resources/Lap-a4720g-dark.icns</key>
@@ -4399,11 +4399,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			WZCBAHGthAXe6hI8yl1FjhRyCh0=
+			7h0aRwnr6Ddgd+goTN/QpGWomBg=
 			</data>
 			<key>hash2</key>
 			<data>
-			GPb35QKdFnHKxuQLRmro99IsMDcOcpagRs94CkEwRnM=
+			sjU9xh+DxRiWn4Nyd7vwgY47kG1JmNZN7YTrpwkC/k4=
 			</data>
 		</dict>
 		<key>Resources/collect-mediakeys-test.command</key>
@@ -4421,33 +4421,33 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			aezPym3VuYQrUnitBQFedhjbIJI=
+			5e/ZLtbS2FCMf6owvJ0tdNEJWCY=
 			</data>
 			<key>hash2</key>
 			<data>
-			w3XTI726r/4ZHKYjYKGL/7QtWAzVrB6x1UQNrFzNVSk=
+			cC0BBwb0ajXAwqpTPlhW/ff4ibeKqNULha/aDaD/oVE=
 			</data>
 		</dict>
 		<key>Resources/collect-radio-diag.command</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			TASJwrkqCSrcqrXp2vn5FNApSps=
+			kypnTrlOuLKHWpghkpn3xxO40pQ=
 			</data>
 			<key>hash2</key>
 			<data>
-			Bku1wDFWiaBzm0UMukbGuVAVfWRZmlgWqYV3MTMeCNc=
+			4yKW/GYpACkHH/F5TLdxkSRp8VEgkntS2Vr1oRMetTM=
 			</data>
 		</dict>
 		<key>Resources/collect-trackpad-test.command</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			wae0CHE418im0d6wPRzzfRS10i8=
+			Cix8UgcYPldaVEeczPCOS3+l6Uk=
 			</data>
 			<key>hash2</key>
 			<data>
-			CvSLxpjSDY9N0U9xftFjERPp1Y+Yw7vn2pdZT6C9nvo=
+			cznQ8lOntWV96O3EgEjJn8GE2SIZGqBhUfikJAv2hc8=
 			</data>
 		</dict>
 		<key>Resources/kernel-leak-check.command</key>
