@@ -14,7 +14,7 @@
 		</data>
 		<key>Resources/Collect Logs.app/Contents/MacOS/CollectLogs</key>
 		<data>
-		eYk0CFaQJ1ETTs9sQ2Jq3qZeaUw=
+		BKwY9A1UA2zDW4qdR6pvN6TZnVs=
 		</data>
 		<key>Resources/Collect Logs.app/Contents/PkgInfo</key>
 		<data>
@@ -54,7 +54,7 @@
 		</data>
 		<key>Resources/Collect Logs.app/Contents/_CodeSignature/CodeResources</key>
 		<data>
-		2I1rvtPTKvm+Tquy7AJRPT9f57M=
+		+oe8RPBkfKlJO4JrGSndWyqVa8k=
 		</data>
 		<key>Resources/Lap-a4720g-dark.icns</key>
 		<data>
@@ -1226,11 +1226,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			eYk0CFaQJ1ETTs9sQ2Jq3qZeaUw=
+			BKwY9A1UA2zDW4qdR6pvN6TZnVs=
 			</data>
 			<key>hash2</key>
 			<data>
-			yuIzaZCJp1xQXZSyhQ6FRjCeHl0Gx8QDbX9E4/MS67w=
+			UZYKXQaroV3Ig/Zp1oYmP9R5wnWHJntvkfx451CFlT0=
 			</data>
 		</dict>
 		<key>Resources/Collect Logs.app/Contents/PkgInfo</key>
@@ -1336,11 +1336,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			2I1rvtPTKvm+Tquy7AJRPT9f57M=
+			+oe8RPBkfKlJO4JrGSndWyqVa8k=
 			</data>
 			<key>hash2</key>
 			<data>
-			RFbSucP5DSEYaW4G9hilxXWHQ3wy2R54ec2OyULmUpg=
+			6mTnQFWBORpZNTrqdp2gxqbhQGsC6eKXhdRaXKL+wGk=
 			</data>
 		</dict>
 		<key>Resources/Lap-a4720g-dark.icns</key>

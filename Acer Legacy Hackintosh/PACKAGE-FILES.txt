@@ -356,6 +356,10 @@ Extras/AspireSMC.prefPane/Contents/Resources/Collect Logs.app/Contents/Resources
 Extras/AspireSMC.prefPane/Contents/Resources/Collect Logs.app/Contents/Resources/collect-perf.command
 Extras/AspireSMC.prefPane/Contents/Resources/Collect Logs.app/Contents/Resources/collect-radio-diag.command
 Extras/AspireSMC.prefPane/Contents/Resources/Collect Logs.app/Contents/Resources/collect-trackpad-test.command
+Extras/AspireSMC.prefPane/Contents/Resources/Collect Logs.app/Contents/Resources/tests/clip.bin
+Extras/AspireSMC.prefPane/Contents/Resources/Collect Logs.app/Contents/Resources/tests/compat.sh
+Extras/AspireSMC.prefPane/Contents/Resources/Collect Logs.app/Contents/Resources/tests/gltest.py
+Extras/AspireSMC.prefPane/Contents/Resources/Collect Logs.app/Contents/Resources/tests/hwtest.py
 Extras/AspireSMC.prefPane/Contents/Resources/Collect Logs.app/Contents/_CodeSignature/CodeResources
 Extras/AspireSMC.prefPane/Contents/Resources/Lap-a4720g-dark.icns
 Extras/AspireSMC.prefPane/Contents/Resources/Lap-a4720g.icns
@@ -652,6 +656,10 @@ Extras/Collect Logs.app/Contents/Resources/collect-mediakeys-test.command
 Extras/Collect Logs.app/Contents/Resources/collect-perf.command
 Extras/Collect Logs.app/Contents/Resources/collect-radio-diag.command
 Extras/Collect Logs.app/Contents/Resources/collect-trackpad-test.command
+Extras/Collect Logs.app/Contents/Resources/tests/clip.bin
+Extras/Collect Logs.app/Contents/Resources/tests/compat.sh
+Extras/Collect Logs.app/Contents/Resources/tests/gltest.py
+Extras/Collect Logs.app/Contents/Resources/tests/hwtest.py
 Extras/Collect Logs.app/Contents/_CodeSignature/CodeResources
 Extras/Legacy Software Update.app/Contents/Info.plist
 Extras/Legacy Software Update.app/Contents/MacOS/LegacySoftwareUpdate
