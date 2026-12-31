@@ -1,0 +1,156 @@
+# mfdata.txt from Mavericks Forever postinstall.sh sha256 1ab6d2e4923cfa699fc08738936081c8ba7f19362dee103786c6c073564aecd7 (tools/make_mfdata.py)
+I	secupd-2016-004	state	Security Update 2016-004 (install it with Legacy Software Update)
+O	secupd-2016-004	13F1911
+I	font-cves	root	Font security fixes (CVE-2023-41990, CVE-2020-27930/27943/27944/27946, CVE-2020-29624)
+O	font-cves	13F1911
+B	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libTrueTypeScaler.dylib
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libTrueTypeScaler.dylib	s/(\xcf\xfa\xed\xfe\x07\x00\x00\x01\x03\x00\x00\x00\x06\x00\x00\x00)\x14\x00\x00\x00\x28\x09\x00\x00/$1\x13\x00\x00\x00\x18\x09\x00\x00/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libTrueTypeScaler.dylib	s/(\xce\xfa\xed\xfe\x07\x00\x00\x00\x03\x00\x00\x00\x06\x00\x00\x00)\x14\x00\x00\x00\x38\x08\x00\x00/$1\x13\x00\x00\x00\x28\x08\x00\x00/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libTrueTypeScaler.dylib	s/(\x49\x8b\x1e\x48\x85\xdb)\x75\x0d(\x4c\x89\xf7\xbe\x02\x00\x00\x00)/$1\x90\x90$2/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libTrueTypeScaler.dylib	s/(\x8b\x33\x85\xf6)\x75\x10(\x89\x1c\x24\xc7\x44\x24\x04\x02\x00\x00\x00)/$1\x90\x90$2/
+B	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libType1Scaler.dylib
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libType1Scaler.dylib	s/(\xcf\xfa\xed\xfe\x07\x00\x00\x01\x03\x00\x00\x00\x06\x00\x00\x00)\x14\x00\x00\x00\xd0\x08\x00\x00/$1\x13\x00\x00\x00\xc0\x08\x00\x00/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libType1Scaler.dylib	s/(\xce\xfa\xed\xfe\x07\x00\x00\x00\x03\x00\x00\x00\x06\x00\x00\x00)\x14\x00\x00\x00\xf0\x07\x00\x00/$1\x13\x00\x00\x00\xe0\x07\x00\x00/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libType1Scaler.dylib	s/\x49\x63\xdf\x48\xc7\xc0\xfe\xff\xff\xff\x48\x29\xd8\x48\x8d\x34\x82\x48\x8d\x85\xc0\xf5\xff\xff\x48\x39\xc6\x49\x89\xd5/\x45\x85\xff\x78\xd8\x49\x63\xdf\x48\x89\xd8\x48\xf7\xd8\x48\x8d\x74\x82\xf8\x4c\x39\xc6\x49\x89\xd5\x90\x90\x90\x90\x90/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libType1Scaler.dylib	s/\xb8\xfe\xff\xff\xff\x2b\x85\x04\xf6\xff\xff\x8d\x04\x86\x8d\x8d\x0c\xf8\xff\xff\x39\xc8\x0f\x82\x48\x56\x00\x00/\x85\xc0\x78\xd5\xf7\xd8\x8d\x44\x86\xf8\x8d\x8d\x0c\xf8\xff\xff\x39\xc8\x0f\x82\x4c\x56\x00\x00\x90\x90\x90\x90/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libType1Scaler.dylib	s/\x44\x89\xf0\x48\x8b\x15\x05\x1f\x06\x00\x48\x8d\x4c\x82\x04\x48\x8d\x73\xf4\xff\x05\x3e\x1f\x06\x00\x8b\x3e\x89\x3a\x48\x83\xc6\xfc\x48\x83\xc2\x04\x41\xff\xcf\x75\xe9\x48\x89\x0d\xde\x1e\x06\x00/\x48\x8b\x15\x08\x1f\x06\x00\x4a\x8d\x0c\xba\x48\x3b\x0d\x0d\x1f\x06\x00\x77\xdb\x48\x8d\x73\xf4\x90\x8b\x3e\x89\x3a\x48\x83\xc6\xfc\x48\x83\xc2\x04\x41\xff\xcf\x75\xef\xe8\x78\x37\x00\x00\x90\x90/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libType1Scaler.dylib	s/\x8b\x81\x37\xca\x06\x00\x8b\x89\x5b\xca\x06\x00\x89\xc2\x89\xdf\x8b\x1e\x89\x1a\x83\xc6\xfc\x83\xc2\x04\x4f\x75\xf3\x8b\xb5\x04\xf6\xff\xff\x01\xf1\x8b\x95\x14\xf6\xff\xff\x89\x8a\x5b\xca\x06\x00\x8d\x04\xb0\x89\x82\x37\xca\x06\x00/\x8b\x81\x37\xca\x06\x00\x8d\x14\x98\x3b\x91\x3f\xca\x06\x00\x0f\x87\x56\x0a\x00\x00\x89\xc2\x89\xdf\x8b\x1e\x89\x1a\x83\xc6\xfc\x83\xc2\x04\x4f\x75\xf3\x8b\xb5\x04\xf6\xff\xff\x8b\x8d\x14\xf6\xff\xff\xe8\x26\x96\xff\xff\x90\x90\x90/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libType1Scaler.dylib	s/\x55\x48\x89\xe5\x5d\xc3\x55\x48\x89\xe5\x5d\xc3\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x55\x48\x89\xe5/\x55\x48\x89\xe5\x5d\xc3\x55\x48\x89\xe5\x5d\xc3\x48\x89\x0d\x61\xe7\x05\x00\xff\x05\xa3\xe7\x05\x00\xc3\x55\x48\x89\xe5/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libType1Scaler.dylib	s/\x55\x89\xe5\x8b\x45\x08\x8b\x40\x08\x5d\xc3\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90\x55\x89\xe5\x53/\x55\x89\xe5\x8b\x45\x08\x8b\x40\x08\x5d\xc3\x89\x91\x37\xca\x06\x00\xff\x81\x5b\xca\x06\x00\xc3\x90\x90\x55\x89\xe5\x53/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libType1Scaler.dylib	s/\xc1\xfb\x10\x41\x8b\x8e\x84\x02\x00\x00\x8d\x14\x19\x41\x3b\x96\x2c\x03\x00\x00/\xc1\xeb\x10\x41\x8b\x8e\x84\x02\x00\x00\x8d\x14\x19\x41\x3b\x96\x2c\x03\x00\x00/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libType1Scaler.dylib	s/\xc1\xfb\x10\x8b\x8f\x84\x02\x00\x00\x8d\x14\x19\x3b\x97\x28\x03\x00\x00/\xc1\xeb\x10\x8b\x8f\x84\x02\x00\x00\x8d\x14\x19\x3b\x97\x28\x03\x00\x00/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libType1Scaler.dylib	s/\x55\x48\x89\xe5\x41\x56\x53\x48\x89\xf3\x49\x89\xfe\x48\x8d\x7b\x10\xe8\x5c\x6e\x05\x00\x48\x85\xc0\x74\x0d\x48\x89\x58\x08\x4c\x89\x30\x48\x83\xc0\x10\xeb\x02\x31\xc0\x5b\x41\x5e\x5d\xc3\x90/\x55\x48\x89\xe5\x41\x56\x53\x48\x89\xf3\x49\x89\xfe\x48\x8d\x73\x10\xbf\x01\x00\x00\x00\xe8\x3f\x6e\x05\x00\x48\x85\xc0\x74\x0b\x48\x89\x58\x08\x4c\x89\x30\x48\x83\xc0\x10\x5b\x41\x5e\x5d\xc3/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libType1Scaler.dylib	s/\x55\x89\xe5\x56\x50\x8b\x75\x0c\x8d\x46\x08\x89\x04\x24\xe8\xb7\xbb\x05\x00\x85\xc0\x74\x0d\x8b\x4d\x08\x89\x70\x04\x89\x08\x83\xc0\x08\xeb\x02\x31\xc0\x83\xc4\x04\x5e\x5d\xc3/\x55\x89\xe5\x56\x83\xec\x0c\x8b\x75\x0c\x8d\x46\x08\x50\x6a\x01\xe8\x9d\xbb\x05\x00\x83\xc4\x14\x85\xc0\x74\x0b\x8b\x4d\x08\x89\x70\x04\x89\x08\x83\xc0\x08\x5e\x5d\xc3\x90\x90/
+B	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libFontParser.dylib
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libFontParser.dylib	s/(\xcf\xfa\xed\xfe\x07\x00\x00\x01\x03\x00\x00\x00\x06\x00\x00\x00)\x18\x00\x00\x00\x48\x0b\x00\x00/$1\x17\x00\x00\x00\x38\x0b\x00\x00/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libFontParser.dylib	s/(\xce\xfa\xed\xfe\x07\x00\x00\x00\x03\x00\x00\x00\x06\x00\x00\x00)\x19\x00\x00\x00\x08\x0a\x00\x00/$1\x18\x00\x00\x00\xf8\x09\x00\x00/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libFontParser.dylib	s/\x83\xf8\x04\x74\xcd\xbe\x04\x00\x00\x00\xe8\x95\x14\x03\x00/\x83\xf8\x04\x75\x3e\x41\x83\xfe\x10\x73\x38\xeb\xc5\x90\x90/
+P	font-cves	/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Versions/A/Resources/libFontParser.dylib	s/\x83\xf8\x04\x74\xca\xc7\x44\x24\x04\x04\x00\x00\x00\xe8\x7a\x39\x03\x00/\x83\xf8\x04\x75\x4c\x83\xfb\x10\x73\x47\xeb\xc3\x90\x90\x90\x90\x90\x90/
+I	security-cve	root	Security.framework fix (CVE-2021-30737)
+O	security-cve	13F1911
+B	security-cve	/System/Library/Frameworks/Security.framework/Versions/A/Security
+P	security-cve	/System/Library/Frameworks/Security.framework/Versions/A/Security	s/(\xcf\xfa\xed\xfe\x07\x00\x00\x01\x03\x00\x00\x00\x06\x00\x00\x00)\x1b\x00\x00\x00\xf8\x0a\x00\x00/$1\x1a\x00\x00\x00\xe8\x0a\x00\x00/
+P	security-cve	/System/Library/Frameworks/Security.framework/Versions/A/Security	s/(\xce\xfa\xed\xfe\x07\x00\x00\x00\x03\x00\x00\x00\x06\x00\x00\x00)\x1b\x00\x00\x00\xcc\x09\x00\x00/$1\x1a\x00\x00\x00\xbc\x09\x00\x00/
+P	security-cve	/System/Library/Frameworks/Security.framework/Versions/A/Security	s/(\x49\x8b\x44\x24\x60\x48\x85\xc0\x4c\x89\xeb\x74\x0c\x49\x83\x7c\x24\x58\x01(?=\x0f\x85\xeb\x0c\x00\x00\x49\x8b\x44\x24\x10\x48\x85\xc0\x74\x18\x48\xc7\x40\x08\x00\x00\x00\x00\x48\xc7\x00\x00\x00\x00\x00\x41\xc7\x44\x24\x30\x14\x00\x00\x00\x49\x83\x7c\x24\x58\x01\x0f\x94\xc0\x44\x0f\xb6\xf0\xe9\xb4\x0b\x00\x00)|\x8b\x46\x34\x85\xc0\x74\x0a\x83\x7e\x30\x01(?=\x0f\x85\xd9\x0a\x00\x00\x8b\x46\x08\x85\xc0\x74\x14\xc7\x40\x04\x00\x00\x00\x00\xc7\x00\x00\x00\x00\x00\xc7\x46\x18\x14\x00\x00\x00\x83\x7e\x30\x01\x0f\x94\xc0\x0f\xb6\xf8\xe9\x35\x01\x00\x00))\x0f\x85/${1}\x90\xe9/g
+I	font-contours	root	Fix holes in fonts with overlapping strokes
+O	font-contours	13F1911
+B	font-contours	/System/Library/Frameworks/CoreGraphics.framework/Versions/A/Resources/libCGXType.A.dylib
+P	font-contours	/System/Library/Frameworks/CoreGraphics.framework/Versions/A/Resources/libCGXType.A.dylib	s/(\xcf\xfa\xed\xfe\x07\x00\x00\x01\x03\x00\x00\x00\x06\x00\x00\x00)\x16\x00\x00\x00\x18\x09\x00\x00/$1\x15\x00\x00\x00\x08\x09\x00\x00/
+P	font-contours	/System/Library/Frameworks/CoreGraphics.framework/Versions/A/Resources/libCGXType.A.dylib	s/(\xce\xfa\xed\xfe\x07\x00\x00\x00\x03\x00\x00\x00\x06\x00\x00\x00)\x16\x00\x00\x00\x08\x08\x00\x00/$1\x15\x00\x00\x00\xf8\x07\x00\x00/
+P	font-contours	/System/Library/Frameworks/CoreGraphics.framework/Versions/A/Resources/libCGXType.A.dylib	s/\x48\x85\xdb\x74\x18(\x48\x89\xdf\xe8.{4}\x49\x89\xc6\x48\x89\xdf\xe8.{4}\x4c\x89\xf0\xeb\x02)/\x48\x89\xd8\xeb\x1a$1/s
+P	font-contours	/System/Library/Frameworks/CoreGraphics.framework/Versions/A/Resources/libCGXType.A.dylib	s/\x85\xf6\x74\x16(\x89\x34\x24\xe8.{4}\x89\xc7\x89\x34\x24\xe8.{4}\x89\xf8\xeb\x02)/\x89\xf0\xeb\x18$1/s
+I	remove-widgets	root	Remove Dashboard widgets that no longer work
+M	remove-widgets	/Library/Widgets/ESPN.wdgt
+M	remove-widgets	/Library/Widgets/Flight Tracker.wdgt
+M	remove-widgets	/Library/Widgets/Movies.wdgt
+M	remove-widgets	/Library/Widgets/Ski Report.wdgt
+M	remove-widgets	/Library/Widgets/Stocks.wdgt
+M	remove-widgets	/Library/Widgets/Translation.wdgt
+M	remove-widgets	/Library/Widgets/Unit Converter.wdgt
+M	remove-widgets	/Library/Widgets/Weather.wdgt
+M	remove-widgets	/Library/Widgets/Web Clip.wdgt
+I	remove-maps	root	Remove Maps (no longer works)
+M	remove-maps	/Applications/Maps.app
+I	remove-gamecenter	root	Remove Game Center (no longer works)
+M	remove-gamecenter	/Applications/Game Center.app
+I	sl.no-autoquit	user	Don't quit idle apps automatically
+D	sl.no-autoquit	NSGlobalDomain	NSDisableAutomaticTermination	bool	true
+I	sl.finder-home	user	New Finder windows open your home folder
+D	sl.finder-home	com.apple.finder	NewWindowTarget	string	PfLo
+D	sl.finder-home	com.apple.finder	NewWindowTargetPath	string	file://~/
+I	sl.search-folder	user	Search the current folder first
+D	sl.search-folder	com.apple.finder	FXDefaultSearchScope	string	SCcf
+I	sl.save-local	user	Save new documents to this Mac, not iCloud
+D	sl.save-local	NSGlobalDomain	NSDocumentSaveNewDocumentsToCloud	bool	false
+I	sl.no-tm-prompt	user	Don't offer new disks for Time Machine
+D	sl.no-tm-prompt	com.apple.TimeMachine	DoNotOfferNewDisksForBackup	bool	true
+I	sl.no-autocorrect	user	Turn off autocorrect
+D	sl.no-autocorrect	NSGlobalDomain	NSAutomaticSpellingCorrectionEnabled	bool	false
+D	sl.no-autocorrect	NSGlobalDomain	WebAutomaticSpellingCorrectionEnabled	bool	false
+I	sl.notes-plain	user	Notes: no smart links or lists
+D	sl.notes-plain	com.apple.Notes	ShouldUseSmartLinks	bool	false
+D	sl.notes-plain	com.apple.Notes	EnableAutomaticListInsertion	bool	false
+I	sl.dashboard-overlay	user	Show Dashboard over the desktop
+D	sl.dashboard-overlay	com.apple.dock	dashboard-in-overlay	bool	true
+I	sl.no-dsstore	user	No .DS_Store files on network and USB disks
+D	sl.no-dsstore	com.apple.desktopservices	DSDontWriteNetworkStores	bool	true
+D	sl.no-dsstore	com.apple.desktopservices	DSDontWriteUSBStores	bool	true
+I	sl.show-library	user	Show the Library folder
+X	sl.show-library	/usr/bin/chflags	nohidden	~/Library
+X	sl.show-library	/bin/mkdir	-p	~/Library/LaunchAgents
+W	sl.show-library	~/Library/LaunchAgents/show-library.plist	PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCFET0NUWVBFIHBsaXN0IFBVQkxJQyAiLS8vQXBwbGUvL0RURCBQTElTVCAxLjAvL0VOIiAiaHR0cDovL3d3dy5hcHBsZS5jb20vRFREcy9Qcm9wZXJ0eUxpc3QtMS4wLmR0ZCI+CjxwbGlzdCB2ZXJzaW9uPSIxLjAiPjxkaWN0PjxrZXk+TGFiZWw8L2tleT48c3RyaW5nPmxvY2FsLnNob3ctbGlicmFyeTwvc3RyaW5nPjxrZXk+UHJvZ3JhbUFyZ3VtZW50czwva2V5PjxhcnJheT48c3RyaW5nPi9iaW4vYmFzaDwvc3RyaW5nPjxzdHJpbmc+LWM8L3N0cmluZz48c3RyaW5nPmNoZmxhZ3Mgbm9oaWRkZW4gfi9MaWJyYXJ5PC9zdHJpbmc+PC9hcnJheT48a2V5PlJ1bkF0TG9hZDwva2V5Pjx0cnVlLz48L2RpY3Q+PC9wbGlzdD4K
+Y	sl.show-library	/usr/bin/chflags	hidden	~/Library
+I	sl.bash	user	Terminal: case-insensitive completion, short prompt
+B	sl.bash	~/.inputrc
+W	sl.bash	~/.inputrc	c2V0IGNvbXBsZXRpb24taWdub3JlLWNhc2UgT24=
+B	sl.bash	~/.bash_profile
+W	sl.bash	~/.bash_profile	ZXhwb3J0IFBTMT0iXFckICIK
+I	sl.reset-dock	user	Reset my Dock to the classic layout
+X	sl.reset-dock	/usr/bin/defaults	delete	com.apple.dock
+X	sl.reset-dock	/usr/bin/killall	Dock
+I	sl.new-users	root	Use these settings for new user accounts
+D	sl.new-users	/System/Library/User Template/Non_localized/Library/Preferences/.GlobalPreferences	NSDisableAutomaticTermination	bool	true
+D	sl.new-users	/System/Library/User Template/Non_localized/Library/Preferences/com.apple.finder	NewWindowTarget	string	PfLo
+D	sl.new-users	/System/Library/User Template/Non_localized/Library/Preferences/com.apple.finder	FXDefaultSearchScope	string	SCcf
+D	sl.new-users	/System/Library/User Template/Non_localized/Library/Preferences/.GlobalPreferences	NSDocumentSaveNewDocumentsToCloud	bool	false
+D	sl.new-users	/System/Library/User Template/Non_localized/Library/Preferences/com.apple.TimeMachine	DoNotOfferNewDisksForBackup	bool	true
+D	sl.new-users	/System/Library/User Template/Non_localized/Library/Preferences/.GlobalPreferences	NSAutomaticSpellingCorrectionEnabled	bool	false
+D	sl.new-users	/System/Library/User Template/Non_localized/Library/Preferences/.GlobalPreferences	WebAutomaticSpellingCorrectionEnabled	bool	false
+D	sl.new-users	/System/Library/User Template/Non_localized/Library/Preferences/com.apple.Notes	ShouldUseSmartLinks	bool	false
+D	sl.new-users	/System/Library/User Template/Non_localized/Library/Preferences/com.apple.Notes	EnableAutomaticListInsertion	bool	false
+D	sl.new-users	/System/Library/User Template/Non_localized/Library/Preferences/com.apple.dock	dashboard-in-overlay	bool	true
+D	sl.new-users	/System/Library/User Template/Non_localized/Library/Preferences/com.apple.desktopservices	DSDontWriteNetworkStores	bool	true
+D	sl.new-users	/System/Library/User Template/Non_localized/Library/Preferences/com.apple.desktopservices	DSDontWriteUSBStores	bool	true
+X	sl.new-users	/bin/mkdir	-p	/System/Library/User Template/Non_localized/Library/LaunchAgents
+W	sl.new-users	/System/Library/User Template/Non_localized/Library/LaunchAgents/show-library.plist	PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCFET0NUWVBFIHBsaXN0IFBVQkxJQyAiLS8vQXBwbGUvL0RURCBQTElTVCAxLjAvL0VOIiAiaHR0cDovL3d3dy5hcHBsZS5jb20vRFREcy9Qcm9wZXJ0eUxpc3QtMS4wLmR0ZCI+CjxwbGlzdCB2ZXJzaW9uPSIxLjAiPjxkaWN0PjxrZXk+TGFiZWw8L2tleT48c3RyaW5nPmxvY2FsLnNob3ctbGlicmFyeTwvc3RyaW5nPjxrZXk+UHJvZ3JhbUFyZ3VtZW50czwva2V5PjxhcnJheT48c3RyaW5nPi9iaW4vYmFzaDwvc3RyaW5nPjxzdHJpbmc+LWM8L3N0cmluZz48c3RyaW5nPmNoZmxhZ3Mgbm9oaWRkZW4gfi9MaWJyYXJ5PC9zdHJpbmc+PC9hcnJheT48a2V5PlJ1bkF0TG9hZDwva2V5Pjx0cnVlLz48L2RpY3Q+PC9wbGlzdD4K
+B	sl.new-users	/System/Library/User Template/Non_localized/.inputrc
+W	sl.new-users	/System/Library/User Template/Non_localized/.inputrc	c2V0IGNvbXBsZXRpb24taWdub3JlLWNhc2UgT24=
+B	sl.new-users	/System/Library/User Template/Non_localized/.bash_profile
+W	sl.new-users	/System/Library/User Template/Non_localized/.bash_profile	ZXhwb3J0IFBTMT0iXFckICIK
+X	sl.new-users	/usr/sbin/chown	-R	root:wheel	/System/Library/User Template
+X	sl.new-users	/bin/chmod	700	/System/Library/User Template
+I	unhide-usr	root	Show the /usr folder
+X	unhide-usr	/usr/bin/chflags	nohidden	/usr
+Y	unhide-usr	/usr/bin/chflags	hidden	/usr
+I	gatekeeper-off	root	Let any app open without a check (turns off Gatekeeper)
+X	gatekeeper-off	/usr/sbin/spctl	--master-disable
+Y	gatekeeper-off	/usr/sbin/spctl	--master-enable
+I	utilities-perms	root	Give Utilities the same permissions as Applications
+X	utilities-perms	/bin/chmod	775	/Applications/Utilities
+Y	utilities-perms	/bin/chmod	755	/Applications/Utilities
+I	hidpi	root	Allow HiDPI modes on other displays
+D	hidpi	/Library/Preferences/com.apple.windowserver	DisplayResolutionEnabled	bool	true
+I	classic-dock	root	Classic Dock layout for new Dock resets
+B	classic-dock	/System/Library/CoreServices/Dock.app/Contents/Resources/*.lproj/default.plist
+W	classic-dock	/System/Library/CoreServices/Dock.app/Contents/Resources/*.lproj/default.plist	PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCFET0NUWVBFIHBsaXN0IFBVQkxJQyAiLS8vQXBwbGUvL0RURCBQTElTVCAxLjAvL0VOIiAiaHR0cDovL3d3dy5hcHBsZS5jb20vRFREcy9Qcm9wZXJ0eUxpc3QtMS4wLmR0ZCI+CjxwbGlzdCB2ZXJzaW9uPSIxLjAiPjxkaWN0PjxrZXk+cGVyc2lzdGVudC1hcHBzPC9rZXk+PGFycmF5PjxkaWN0PjxrZXk+dGlsZS1kYXRhPC9rZXk+PGRpY3Q+PGtleT5maWxlLWRhdGE8L2tleT48ZGljdD48a2V5Pl9DRlVSTFN0cmluZzwva2V5PjxzdHJpbmc+L0FwcGxpY2F0aW9ucy9TYWZhcmkuYXBwPC9zdHJpbmc+PGtleT5fQ0ZVUkxTdHJpbmdUeXBlPC9rZXk+PGludGVnZXI+MDwvaW50ZWdlcj48L2RpY3Q+PC9kaWN0PjwvZGljdD48ZGljdD48a2V5PnRpbGUtZGF0YTwva2V5PjxkaWN0PjxrZXk+ZmlsZS1kYXRhPC9rZXk+PGRpY3Q+PGtleT5fQ0ZVUkxTdHJpbmc8L2tleT48c3RyaW5nPi9BcHBsaWNhdGlvbnMvTWFpbC5hcHA8L3N0cmluZz48a2V5Pl9DRlVSTFN0cmluZ1R5cGU8L2tleT48aW50ZWdlcj4wPC9pbnRlZ2VyPjwvZGljdD48L2RpY3Q+PC9kaWN0PjxkaWN0PjxrZXk+dGlsZS1kYXRhPC9rZXk+PGRpY3Q+PGtleT5maWxlLWRhdGE8L2tleT48ZGljdD48a2V5Pl9DRlVSTFN0cmluZzwva2V5PjxzdHJpbmc+L0FwcGxpY2F0aW9ucy9Db250YWN0cy5hcHA8L3N0cmluZz48a2V5Pl9DRlVSTFN0cmluZ1R5cGU8L2tleT48aW50ZWdlcj4wPC9pbnRlZ2VyPjwvZGljdD48L2RpY3Q+PC9kaWN0PjxkaWN0PjxrZXk+dGlsZS1kYXRhPC9rZXk+PGRpY3Q+PGtleT5maWxlLWRhdGE8L2tleT48ZGljdD48a2V5Pl9DRlVSTFN0cmluZzwva2V5PjxzdHJpbmc+L0FwcGxpY2F0aW9ucy9DYWxlbmRhci5hcHA8L3N0cmluZz48a2V5Pl9DRlVSTFN0cmluZ1R5cGU8L2tleT48aW50ZWdlcj4wPC9pbnRlZ2VyPjwvZGljdD48L2RpY3Q+PC9kaWN0PjxkaWN0PjxrZXk+dGlsZS1kYXRhPC9rZXk+PGRpY3Q+PGtleT5maWxlLWRhdGE8L2tleT48ZGljdD48a2V5Pl9DRlVSTFN0cmluZzwva2V5PjxzdHJpbmc+L0FwcGxpY2F0aW9ucy9Ob3Rlcy5hcHA8L3N0cmluZz48a2V5Pl9DRlVSTFN0cmluZ1R5cGU8L2tleT48aW50ZWdlcj4wPC9pbnRlZ2VyPjwvZGljdD48L2RpY3Q+PC9kaWN0PjxkaWN0PjxrZXk+dGlsZS1kYXRhPC9rZXk+PGRpY3Q+PGtleT5maWxlLWRhdGE8L2tleT48ZGljdD48a2V5Pl9DRlVSTFN0cmluZzwva2V5PjxzdHJpbmc+L0FwcGxpY2F0aW9ucy9NZXNzYWdlcy5hcHA8L3N0cmluZz48a2V5Pl9DRlVSTFN0cmluZ1R5cGU8L2tleT48aW50ZWdlcj4wPC9pbnRlZ2VyPjwvZGljdD48L2RpY3Q+PC9kaWN0PjxkaWN0PjxrZXk+dGlsZS1kYXRhPC9rZXk+PGRpY3Q+PGtleT5maWxlLWRhdGE8L2tleT48ZGljdD48a2V5Pl9DRlVSTFN0cmluZzwva2V5PjxzdHJpbmc+L0FwcGxpY2F0aW9ucy9QaG90byBCb290aC5hcHA8L3N0cmluZz48a2V5Pl9DRlVSTFN0cmluZ1R5cGU8L2tleT48aW50ZWdlcj4wPC9pbnRlZ2VyPjwvZGljdD48L2RpY3Q+PC9kaWN0PjxkaWN0PjxrZXk+dGlsZS1kYXRhPC9rZXk+PGRpY3Q+PGtleT5maWxlLWRhdGE8L2tleT48ZGljdD48a2V5Pl9DRlVSTFN0cmluZzwva2V5PjxzdHJpbmc+L0FwcGxpY2F0aW9ucy9pVHVuZXMuYXBwPC9zdHJpbmc+PGtleT5fQ0ZVUkxTdHJpbmdUeXBlPC9rZXk+PGludGVnZXI+MDwvaW50ZWdlcj48L2RpY3Q+PC9kaWN0PjwvZGljdD48ZGljdD48a2V5PnRpbGUtZGF0YTwva2V5PjxkaWN0PjxrZXk+ZmlsZS1kYXRhPC9rZXk+PGRpY3Q+PGtleT5fQ0ZVUkxTdHJpbmc8L2tleT48c3RyaW5nPi9BcHBsaWNhdGlvbnMvaUJvb2tzLmFwcDwvc3RyaW5nPjxrZXk+X0NGVVJMU3RyaW5nVHlwZTwva2V5PjxpbnRlZ2VyPjA8L2ludGVnZXI+PC9kaWN0PjwvZGljdD48L2RpY3Q+PGRpY3Q+PGtleT50aWxlLWRhdGE8L2tleT48ZGljdD48a2V5PmZpbGUtZGF0YTwva2V5PjxkaWN0PjxrZXk+X0NGVVJMU3RyaW5nPC9rZXk+PHN0cmluZz4vQXBwbGljYXRpb25zL1N5c3RlbSBQcmVmZXJlbmNlcy5hcHA8L3N0cmluZz48a2V5Pl9DRlVSTFN0cmluZ1R5cGU8L2tleT48aW50ZWdlcj4wPC9pbnRlZ2VyPjwvZGljdD48L2RpY3Q+PC9kaWN0PjwvYXJyYXk+PGtleT5wZXJzaXN0ZW50LW90aGVyczwva2V5PjxhcnJheT48ZGljdD48a2V5PnRpbGUtZGF0YTwva2V5PjxkaWN0PjxrZXk+YXJyYW5nZW1lbnQ8L2tleT48aW50ZWdlcj4xPC9pbnRlZ2VyPjxrZXk+ZGlzcGxheWFzPC9rZXk+PGludGVnZXI+MTwvaW50ZWdlcj48a2V5PmZpbGUtZGF0YTwva2V5PjxkaWN0PjxrZXk+X0NGVVJMU3RyaW5nPC9rZXk+PHN0cmluZz5maWxlOi8vL0FwcGxpY2F0aW9ucy88L3N0cmluZz48a2V5Pl9DRlVSTFN0cmluZ1R5cGU8L2tleT48aW50ZWdlcj4xNTwvaW50ZWdlcj48L2RpY3Q+PGtleT5zaG93YXM8L2tleT48aW50ZWdlcj4yPC9pbnRlZ2VyPjwvZGljdD48a2V5PnRpbGUtdHlwZTwva2V5PjxzdHJpbmc+ZGlyZWN0b3J5LXRpbGU8L3N0cmluZz48L2RpY3Q+PGRpY3Q+PGtleT50aWxlLWRhdGE8L2tleT48ZGljdD48a2V5PmFycmFuZ2VtZW50PC9rZXk+PGludGVnZXI+MTwvaW50ZWdlcj48a2V5PmRpc3BsYXlhczwva2V5PjxpbnRlZ2VyPjE8L2ludGVnZXI+PGtleT5ob21lIGRpcmVjdG9yeSByZWxhdGl2ZTwva2V5PjxzdHJpbmc+fi9Eb2N1bWVudHM8L3N0cmluZz48a2V5PnNob3dhczwva2V5PjxpbnRlZ2VyPjI8L2ludGVnZXI+PC9kaWN0PjxrZXk+dGlsZS10eXBlPC9rZXk+PHN0cmluZz5kaXJlY3RvcnktdGlsZTwvc3RyaW5nPjwvZGljdD48ZGljdD48a2V5PnRpbGUtZGF0YTwva2V5PjxkaWN0PjxrZXk+YXJyYW5nZW1lbnQ8L2tleT48aW50ZWdlcj4yPC9pbnRlZ2VyPjxrZXk+aG9tZSBkaXJlY3RvcnkgcmVsYXRpdmU8L2tleT48c3RyaW5nPn4vRG93bmxvYWRzPC9zdHJpbmc+PGtleT5zaG93YXM8L2tleT48aW50ZWdlcj4xPC9pbnRlZ2VyPjwvZGljdD48a2V5PnRpbGUtdHlwZTwva2V5PjxzdHJpbmc+ZGlyZWN0b3J5LXRpbGU8L3N0cmluZz48L2RpY3Q+PC9hcnJheT48a2V5PnZlcnNpb248L2tleT48aW50ZWdlcj4xPC9pbnRlZ2VyPjwvZGljdD48L3BsaXN0Pgo=
+I	wallpapers	root	Classic desktop pictures (downloads 4 pictures)
+X	wallpapers	/usr/bin/curl	-fsS	https://mavericksforever.com/resources/Aurora.jpg	-o	/Library/Desktop Pictures/Aurora.jpg
+Y	wallpapers	/bin/rm	-f	/Library/Desktop Pictures/Aurora.jpg
+X	wallpapers	/usr/bin/curl	-fsS	https://mavericksforever.com/resources/Aqua.jpg	-o	/Library/Desktop Pictures/Aqua.jpg
+Y	wallpapers	/bin/rm	-f	/Library/Desktop Pictures/Aqua.jpg
+X	wallpapers	/usr/bin/curl	-fsS	https://mavericksforever.com/resources/Bamboo%20Grove.jpg	-o	/Library/Desktop Pictures/Bamboo Grove.jpg
+Y	wallpapers	/bin/rm	-f	/Library/Desktop Pictures/Bamboo Grove.jpg
+X	wallpapers	/usr/bin/curl	-fsS	https://mavericksforever.com/resources/Pinstripe.jpg	-o	/Library/Desktop Pictures/Pinstripe.jpg
+Y	wallpapers	/bin/rm	-f	/Library/Desktop Pictures/Pinstripe.jpg
+I	smb-signing	root	Connect to Windows 10+ shared folders
+B	smb-signing	/etc/nsmb.conf
+X	smb-signing	/usr/bin/touch	/etc/nsmb.conf
+P	smb-signing	/etc/nsmb.conf	unless (/^\s*signing_required/m) { if (/^\[default\]/m) { s/^\[default\][^\n]*\n?/[default]\nsigning_required=if_required\n/m } else { $_ = "[default]\nsigning_required=if_required\n" . $_ } }
+I	media-keys	root	Media keys don't open iTunes
+H	media-keys	/System/Library/CoreServices/rcd.app/Contents/MacOS/rcd	fffb4d6ec495a1382364f73c6a0f45ca4f42c563
+B	media-keys	/System/Library/CoreServices/rcd.app/Contents/MacOS/rcd
+W	media-keys	/private/tmp/legacypatch-rcd.bsdiff	QlNESUZGNDBcAAAAAAAAAKUDAAAAAAAAQCUBAAAAAABCWmg5MUFZJlNZYDMG+AAAJv9D+FGCAABABAAAEEBAIABACAACQAAAAyAAIZNUyPQJibUKBpoZGTE4qJ7vbGHhqkkDl99EjLDUq6+7Qk1EhER+LuSKcKEgwGYN8EJaaDkxQVkmU1kWxGS8AAA8////3eLFYmBbiGzXbb5APARSwf////B2d//Cxn/9yudf78ADDNDLgl26iJqNEyjIeUNDTQAAAANAaNBoBoA0GnqNAaNAAAAAAeoyDag1DUpsoGQGgA0AaGmgAAAAAABkaAAADIAAAPUPUGgEiiTRMmUeoGTQGgDRppoANNDQaANAGmjTQA0aAAAAGmQAPQmgklEap6ntRPyk9I8ptT1GRoZPSZNAA0MIwgGRkZGEABoMgMTTTRk0YRkwCPwd9ZYipTAJcujCuaSYdXpf3T6/r3vHiYNdTNwGAMYOdyEopjwEJFiiji4FzAyg/PMLTl0MVywhma8oQ4USDaaLNgFkwItAfloSSIsQvXIgCiwSsGKGNr48ZmCyQcwt8IJnMOB4QDu16hJBQHRatY58ZJrma4loXO1dligFuBJJXzVVVWh6VMx37gCQBIkXmL9d7urGprq0noSVFgri2hx2aVovNrD+ZyCP8xXb1oxUXxGK6esZSYpjQGoYjQOe0hAF7escEECygTmpDpzBsjPd1WQEkkxsPvfQIqg1BoAptISQdti4M2AkLsdbC7UlRysWXuURxMk5SrOcPlNVogsvQNBsruBpc5wQi9t0lnhZ0SPw8hly4xvJmv4FCm3aL7+O0R4btNBMpSmpM3qQEMEFd13IlAO8HavsBA0CdhAAp54IIir7BYJ8Qjq2O9ExDPRGdK5mCQ4sKYi+qpb9UUH5yo1SlHYYB+cYjoGSUAg9b5I9+TA8KFB/SkQQIIqk4bL2nDITXBkiDQFJoDZMhM6SlA6QoUWfBwPq9GdfEElInSWTEM/EMiYINgEhzPYaWSUDA7NMwW1DDQMiMpu9njcV85CTzaaDSJQgiCpRZ6CQIjZpPqKMERjL2L5QQBMgKEcNsMOAZwMOMREGDoWJTGVzq6SEpcmVuJCdQTabN3fttYEybua2Owdr8p6CKy9xb1yCTX2YEUGhyWVyzhCQmuauBBBV/00v5gdZ430edL2XmPJRGZhqnqXunCA8kSpuUA6QAMAJeGbJFmohZhVkGDv0IJ5CDRoaGPYmAIyhzCPlaeiMAREAtoRbbbY22gz0mQiR2UCwlnWc9VjLVqoyDKX0/VGUFhPamU4shIBE2T8bFwcR8JAnxykjAYIDDmmrilK0HDFyoHfiTZsEhAGRu4HqqQkGYmHNigrMOBPatKUsVVDQQFjAAKpjBLPeI8P8XckU4UJAWxGS8EJaaDkxQVkmU1lvweEyAAAg/P/OGCgpYEQqEEIAJQqAoAkAAAgEwIACgAJAACAIIABBWoAAABk0YmjxQw0MmQMjEGJk0NMGgAlhBAAhwtXTYuZKRxSwm6jvwrlnYuI+3m0X/GZYKI2IAPxdyRThQkG/B4TI
+X	media-keys	/usr/bin/bspatch	@B:/System/Library/CoreServices/rcd.app/Contents/MacOS/rcd	/System/Library/CoreServices/rcd.app/Contents/MacOS/rcd	/private/tmp/legacypatch-rcd.bsdiff
+X	media-keys	/bin/chmod	755	/System/Library/CoreServices/rcd.app/Contents/MacOS/rcd
+X	media-keys	/bin/rm	-f	/private/tmp/legacypatch-rcd.bsdiff
+X	media-keys	/usr/bin/killall	rcd
+Y	media-keys	/usr/bin/killall	rcd
+I	media-keys-bt	root	Bluetooth headphone buttons don't open iTunes
+H	media-keys-bt	/System/Library/CoreServices/AVRCPAgent.app/Contents/MacOS/AVRCPAgent	798f7271d1a499c879807fc9f9a2e774b5b62bba
+B	media-keys-bt	/System/Library/CoreServices/AVRCPAgent.app/Contents/MacOS/AVRCPAgent
+W	media-keys-bt	/private/tmp/legacypatch-AVRCPAgent.bsdiff	QlNESUZGNDBQAAAAAAAAAO0CAAAAAAAAUGkBAAAAAABCWmg5MUFZJlNZqSgABwAAGP5D+DCIAAEkQEAEAABAQAAEAAAAgEAgACGk0NNDQxCmTEyDIxcLlkCECHGMif3o67zDSY+LuSKcKEhUlAADgEJaaDkxQVkmU1mF9SE7AABb///Y3Pvu0//uXNNlH1T1TJxJV9LwwED+7+Mb+N+/6////8ACTgQG0GiJM1FGjTQ0DTTR6hkA0NAGgAaaBoPUPUyaDNT1HqaANPQT2VPKMnqNP1MoyeMKeppMhVIP3pNSgAAAAAAADQAAAAAAAAAAAAAAAADRBkwgyAaGIMmmjJgIwIyaZNDRiDEZMAmjQGjIGIaYTTI00aBkyZMACJSSgaNA0AEwGgAAaBMAABMAAAAAABBgAAAABpIAQIpDp6AFZLmNv/OdlRMSAZLy1XHN+u++SjS5X1VQq/yeqpo89Weg+3muPyvdfJWlVhbrC11X2z+ftwJ6pWgWMCjYR4cMbGtGRbGIUgGagqpSAA47EIAVLAV60SixCLIBIskiwiiQgjEQEgW+gqCGby1kWWUla0Z0zxCGfNAmgKEmhaVUpKpSkoSVqqFIUIylGjaVRGviCqSFnIJJREpFkGRYEWCkAgAUzNF4URD5kQkmCBXJggALCTbJ69Vbl3EKVvEQ3yBYGD2LxfuWdGUxEqMWXU0Et4WM21r3q6nd2mi/rP+k4GpDjBE9X4vEjP3EOP6vJYfi6xNMy01Scen+e9m6uPK+GR61XUbDnWMzY8i8/fixr+71m4pHaHmIQMIxwzHaABE0cIo3WRPcwUhRFtuLc9KtXJu+QHIaN1i2qbY5a4AbSHaa3R31PIYf1rSmaK+XQzk5ZsAo6J5pBiBFCsWd70IieYoweBV+eni0ElE+VJIZMljZeSK++dTN+iH4aAQOdsPKsLE7UyXBumjmxaixWWHNjU+AvZzKm0vcetYOKhGzRSMZsiWlcwZggbiBB4c5IhcbMazVKVIUpSlKUpRo9fpZYGZshrLfhmymZmZERERERERERGu+2aurq6utVqa/J+5GoavHtBFqD8IwRBK0Ccn9VIhchCOi+2pGr/mDQAAAAAAAAAAAAACAAAAAACUpQlKSYf4u5IpwoSEL6kJ2QlpoOTFBWSZTWVbXm+cAAAnBAMAAAIAACCAAIKU0GY1GwTxdyRThQkFbXm+c
+X	media-keys-bt	/usr/bin/bspatch	@B:/System/Library/CoreServices/AVRCPAgent.app/Contents/MacOS/AVRCPAgent	/System/Library/CoreServices/AVRCPAgent.app/Contents/MacOS/AVRCPAgent	/private/tmp/legacypatch-AVRCPAgent.bsdiff
+X	media-keys-bt	/bin/chmod	755	/System/Library/CoreServices/AVRCPAgent.app/Contents/MacOS/AVRCPAgent
+X	media-keys-bt	/bin/rm	-f	/private/tmp/legacypatch-AVRCPAgent.bsdiff
+X	media-keys-bt	/usr/bin/killall	AVRCPAgent
+Y	media-keys-bt	/usr/bin/killall	AVRCPAgent

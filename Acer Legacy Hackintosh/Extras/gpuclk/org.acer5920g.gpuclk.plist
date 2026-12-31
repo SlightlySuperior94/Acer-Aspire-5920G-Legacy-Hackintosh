@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>org.acer5920g.gpuclk</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Library/Application Support/Acer5920G/gpuclk/gpuclk</string>
+		<string>run</string>
+		<string>/Library/Application Support/Acer5920G/gpuclk</string>
+	</array>
+	<key>KeepAlive</key>
+	<dict>
+		<key>PathState</key>
+		<dict>
+			<key>/Library/Application Support/Acer5920G/gpuclk/on</key>
+			<true/>
+			<key>/Library/Application Support/Acer5920G/gpuclk/trying</key>
+			<true/>
+		</dict>
+	</dict>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+	<key>ExitTimeOut</key>
+	<integer>20</integer>
+	<key>StandardOutPath</key>
+	<string>/Library/Application Support/Acer5920G/gpuclk/log</string>
+</dict>
+</plist>

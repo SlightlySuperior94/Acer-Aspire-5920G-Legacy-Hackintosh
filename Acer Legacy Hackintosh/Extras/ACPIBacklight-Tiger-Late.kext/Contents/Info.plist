@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Source Code</key>
+	<string>https://github.com/RehabMan/OS-X-ACPI-Backlight (Tiger i386 build of the Leopard port)</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string>ACPIBacklight</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.darwin.driver.ACPIBacklightTiger</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>ACPIBacklight-Tiger</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.0.10-tiger</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>2.0.10</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>ACPIBacklight</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.darwin.driver.ACPIBacklightTiger</string>
+			<key>IOClass</key>
+			<string>ACPIBacklightPanel</string>
+			<key>IOMatchCategory</key>
+			<string>ACPIBacklightLate</string>
+			<key>IONameMatch</key>
+			<string>backlight</string>
+			<key>JoinsStartedDisplay</key>
+			<true/>
+			<key>IOProbeScore</key>
+			<integer>3000</integer>
+			<key>IOProviderClass</key>
+			<string>IOACPIPlatformDevice</string>
+			<key>BQC use index</key>
+			<false/>
+			<key>IODisplayParameters</key>
+			<dict>
+				<key>brightness</key>
+				<dict>
+					<key>max</key>
+					<integer>100</integer>
+					<key>min</key>
+					<integer>0</integer>
+				</dict>
+				<key>commit</key>
+				<dict>
+					<key>reg</key>
+					<integer>0</integer>
+				</dict>
+			</dict>
+		</dict>
+	</dict>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.iokit.IOACPIFamily</key>
+		<string>1.0.0d1</string>
+		<key>com.apple.iokit.IOGraphicsFamily</key>
+		<string>1.0.0b1</string>
+		<key>com.apple.kpi.bsd</key>
+		<string>8.0.0</string>
+		<key>com.apple.kpi.iokit</key>
+		<string>8.0.0</string>
+		<key>com.apple.kpi.libkern</key>
+		<string>8.0.0</string>
+		<key>com.apple.kpi.mach</key>
+		<string>8.0.0</string>
+	</dict>
+</dict>
+</plist>

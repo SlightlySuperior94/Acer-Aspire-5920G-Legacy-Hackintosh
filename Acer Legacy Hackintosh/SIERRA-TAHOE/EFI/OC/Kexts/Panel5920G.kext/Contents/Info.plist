@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleGetInfoString</key>
+	<string>Panel5920G 1.0.0: the Aspire 5920G panel's EDID with a name (Color LCD) and the sRGB colour description, no code</string>
+	<key>CFBundleIdentifier</key>
+	<string>as.acer5920g.Panel5920G</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Panel5920G</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.0</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>Aspire 5920G panel</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.iokit.IOGraphicsFamily</string>
+			<key>DisplayProductID</key>
+			<integer>14661</integer>
+			<key>DisplayVendorID</key>
+			<integer>19619</integer>
+			<key>IOClass</key>
+			<string>AppleBacklightDisplay</string>
+			<key>IODisplayEDID</key>
+			<data>AP///////wBMo0U5AAAAAAARAQOAIRV4Cu6Ro1RMmSYPUFQAAAABAQEBAQEBAQEBAQEBAQEB7hoAgFAgEDAQMBMAS88QAAAZAAAADwAAAAAAAAAAACOHAmQAAAAA/ABDb2xvciBMQ0QKICAgAAAA/gAxNTRBVDAxLTAwMQogAE0=</data>
+			<key>IOMatchCategory</key>
+			<string>IODefaultMatchCategory</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IODisplayConnect</string>
+		</dict>
+	</dict>
+	<key>OSBundleRequired</key>
+	<string>Root</string>
+</dict>
+</plist>

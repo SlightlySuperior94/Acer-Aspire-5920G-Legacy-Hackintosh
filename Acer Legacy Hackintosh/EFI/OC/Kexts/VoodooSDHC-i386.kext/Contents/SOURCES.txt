@@ -1,0 +1,33 @@
+Build VoodooSDHC-i386.kext: the i386 slice of EDP VoodooSDHC 1.1.2 (rev 20110208) with the VoodooSDHC-5920G fixes.
+
+  python3 tools/patch_voodoosdhc_i386.py tools/kexts-extra/VoodooSDHC.kext tools/kexts-extra/VoodooSDHC-5920G.kext           tools/kexts-extra/VoodooSDHC-i386.kext
+
+For the Ricoh R5C822 SD host (1180:0822) on a 32-bit kernel (Dell Inspiron 1525, Mac model MacBook4,1: OpenCore forbids
+the 64-bit kernel there on 10.6 and 10.7, and VoodooSDHC-5920G is x86_64 only, so the reader had no driver: owner's
+10.6.8 log of 30 Nov 2026, "No driver: PCI 2:9:1 1180:0822 CRD1@9,1"). The slice links _IOLockUnlock_darwin10, so it is
+for Darwin 10 and later; 10.5 keeps IOSDHCIBlockDevice.
+
+The i386 slice is an MH_OBJECT (kxld links it at load). Each patch below is the 32-bit twin of the same-numbered patch
+in tools/patch_voodoosdhc_5920g.py (P1-P7), patch_voodoosdhc_sdxc.py (P8) and patch_voodoosdhc_nodump.py (P9); every one
+checks the original bytes first and refuses anything else. Addresses are __text addresses (section address 0).
+
+  P1 parseCSD, CSD v2 (0x345): C_SIZE was built from the wrong bytes, so every SDHC card got a bogus size.
+     Now C_SIZE = (R1 >> 8) & 0x3fffff, last block = (C_SIZE + 1) * 1024 - 1.
+  P2 dumpRegs (0x844) returns at once (register dump on every setup / wake); its body becomes the code caves, and its
+     40 relocation entries are dropped so kxld leaves the caves alone.
+  P3 setup (0x2236) / P4 reportMediaState (0x2130): the ResetAll spin also ends when the register reads 0xff
+     (function not decoded yet after sleep), with PAUSE in the loop.
+  P5 setPowerState(0) (0x2334): the 1 s card-poll timer is disabled before the I/O lock is taken.
+  P6 setPowerState(on) (0x2373): the timer is enabled again before it is re-armed.
+     enable() is vtable offset 0xb0 and disable() 0xb4 in this slice: the original start() calls *0xb0 on both event
+     sources (this+0x78 interrupt, this+0x7c timer) at 0x25cf / 0x25e0 and stop() calls *0xb4 on both at 0xb9e / 0xbed.
+     (The x86_64 slice uses 0x150 / 0x158; the offsets do NOT scale by two, so they are taken from this slice's own calls.)
+  P7 start (0x247a): the 64 KB SDMA buffer comes from IOBufferMemoryDescriptor::inTaskWithPhysicalMask(kernel_task,
+     InOut | PhysicallyContiguous, 64K, 0xFFFFF000) instead of withCapacity(64K, InOut, true): the driver keeps its
+     physical address in 32 bits. Two undefined symbols are appended, the withCapacity call relocation is moved to the
+     new call and retargeted, and one absolute relocation is added for _kernel_task.
+  P8 the run-time class name VoodooSDHC becomes AppleSDXC (System Profiler > Card Reader), as in the x86_64 kext; the
+     string at __cstring 0x37d0 is referenced only by the three OSMetaClass constructor calls (0xdc0, 0xdf8, 0xef9).
+  P9 start (0x23d8) skips the 17-line "dump PCI" print.
+
+Source binary: OSXLatitude/EDP kextpacks/USB/VoodooSDHC 1.1.2 (rev 20110208), i386 slice only.

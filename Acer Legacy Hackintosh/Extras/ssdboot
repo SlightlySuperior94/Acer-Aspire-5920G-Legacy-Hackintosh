@@ -1,0 +1,37 @@
+#!/bin/sh
+# ssdboot (24 Dec 2026): writes the BIOS boot code (boot0, the first 440 bytes) of the disk this file is on, from Terminal of a
+# Mac OS X installer stick. install-efi.command puts it in the disk's top folder when the running system does not allow that write.
+# The partition table (last 72 bytes of that sector), every partition and every file stay as they are.
+DEVDIR=${T_DEV:-/dev}; ROOT=${T_ROOT:-/}
+PATH=$PATH:/usr/bin:/bin:/usr/sbin:/sbin; export PATH
+stop() { echo; echo "STOPPED: $*"; exit 1; }
+rootdisk() { df "$1" 2>/dev/null | while read -r a b; do case $a in /dev/disk*) a=${a#/dev/}; echo "${a%s[0-9]*}"; break ;; esac; done; }
+
+# it runs again from a copy in memory, so that the disk can be unmounted
+if [ "$1" != go ]; then
+    V=${0%/*}; S=$V/ssdboot.d; D=$(rootdisk "$V")
+    [ ! -L "$S" ] && [ ! -L "$0" ] || stop "ssdboot is a link, not the installer's own file: run Install Acer EFI again."
+    [ -n "$D" ] && [ -f "$S/mbr.new" ] && [ -f "$S/mbr.orig" ] || stop "ssdboot.d is missing or incomplete: run Install Acer EFI again."
+    [ "$D" != "$(rootdisk "$ROOT")" ] || stop "this system runs from that disk itself. Start a Mac OS X installer from a USB stick first."
+    for t in "$TMPDIR" /private/var/tmp /tmp /private/var/run /private/var/root; do
+        [ -n "$t" ] && mkdir "$t/ssdboot.$$" 2>/dev/null && { W=$t/ssdboot.$$; break; }
+    done
+    [ -n "$W" ] || stop "this installer has no place for temporary files."
+    cp "$0" "$W/run" && cp "$S/mbr.new" "$S/mbr.orig" "$S/cmp" "$W/" || stop "could not copy the files to memory."
+    cd / || exit 1
+    exec sh "$W/run" go "$W" "$D" "$V"
+fi
+W=$2; D=$3; V=$4; R=$DEVDIR/r$D
+tidy() { rm -f "$V/ssdboot" "$V/ssdboot.d/mbr.new" "$V/ssdboot.d/mbr.orig" "$V/ssdboot.d/cmp"; rmdir "$V/ssdboot.d"; } 2>/dev/null   # so the next run finds only what is left
+dd if="$R" of="$W/now" bs=512 count=1 2>/dev/null
+"$W/cmp" -s "$W/now" "$W/mbr.new" && { tidy; echo "The boot code is on $D already. Restart without the stick."; exit 0; }
+"$W/cmp" -s "$W/now" "$W/mbr.orig" || stop "the first sector of $D is not the one the installer saw. Nothing was changed."
+diskutil unmountDisk "$D" || stop "$D could not be unmounted. Close Disk Utility and the installer's windows, then try again. Nothing was changed."
+dd if="$W/mbr.new" of="$R" bs=512 count=1 conv=notrunc 2>"$W/err" || { cat "$W/err"; diskutil mountDisk "$D"; stop "the boot code could not be written. The disk is as it was."; }
+sync
+dd if="$R" of="$W/back" bs=512 count=1 2>/dev/null
+if "$W/cmp" -s "$W/back" "$W/mbr.new"; then r=0; else r=1; dd if="$W/mbr.orig" of="$R" bs=512 count=1 conv=notrunc 2>/dev/null; fi
+diskutil mountDisk "$D" >/dev/null
+[ $r = 0 ] || stop "the sector read back differently, so the old one was put back."
+tidy
+echo; echo "Done: the boot code is on the disk and was read back. Shut down, take the stick out, and start from this disk."

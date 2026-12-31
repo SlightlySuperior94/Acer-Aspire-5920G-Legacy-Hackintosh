@@ -1,0 +1,7 @@
+1470224a0409188c414003e1440c045175efb4c2 3304 OC/Kexts/AirportItlwm-HighSierra.kext/Contents/Info.plist
+276ee6146adec0de74d4663ee5c0ac2b116b3ce8 16131312 OC/Kexts/AirportItlwm-HighSierra.kext/Contents/MacOS/AirportItlwm
+3a85cf374e079cecd89d522689eae35b5706ce90 46731 OC/Kexts/BrcmBluetoothInjector.kext/Contents/Info.plist
+ba2876ac9dc596ee76e3dc045564fa56d7815e6c 1956 OC/Kexts/BrcmFirmwareData.kext/Contents/Info.plist
+125cd09d38823ae7e18006a8b025c4d6baf281b1 2789712 OC/Kexts/BrcmFirmwareData.kext/Contents/MacOS/BrcmFirmwareData
+002bf988922db1bd903d35532425561409814327 64043 OC/Kexts/BrcmPatchRAM3.kext/Contents/Info.plist
+d92ab9f6d0072be9c2b7e5374a1a9ca8676ee899 57056 OC/Kexts/BrcmPatchRAM3.kext/Contents/MacOS/BrcmPatchRAM3

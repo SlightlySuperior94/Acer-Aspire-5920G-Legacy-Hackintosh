@@ -1,0 +1,52 @@
+MISSING PARTS
+
+These parts are not in the download, because they are Apple's or have no licence that lets us pass them on.
+The set-ups that use them have those entries switched off, so everything here starts without them.
+
+GOT FOR YOU by "Get The Missing Parts.command" (one folder up)
+From OpenCore Legacy Patcher (github.com/dortania/OpenCore-Legacy-Patcher), needed on newer systems:
+  AAAMouSSE, telemetrap                          macOS 10.13 / 10.14 and newer on these processors
+  NoAVXFSCompressionTypeZlib (three versions)    macOS 12.4 and newer
+  AppleIntelCPUPowerManagement and its Client    macOS 13 and newer: processor speed and heat
+  USB1.1-Injector                                macOS 13 and 14.0: Bluetooth, built-in USB 1.1 parts
+  AppleIntelPIIXATA (two versions)               macOS 11 and newer: DVD drive
+  IO80211ElCap, corecaptureElCap                 macOS 10.12 and newer: older Broadcom Wi-Fi cards
+  AirPortAtheros40-Tahoe                         macOS 10.14 and newer: Atheros Wi-Fi cards
+  CatalinaBCM5701Ethernet, MarvelYukonEthernet   macOS 11 and newer: wired network (8730G: the first one)
+From OpenCore's extra files (github.com/acidanthera/OcBinaryData):
+  the boot picker's pictures and start-up sound (without them OpenCore shows a plain text menu)
+  HfsPlusLegacy.efi                              Mac OS Extended disks (without it OpenCore's own driver
+                                                 is used, which is very slow: in our test a recovery stick for
+                                                 10.13 still hadn't started after ten minutes)
+  apfs_aligned.efi                               APFS disks, macOS 10.13 and newer (without it OpenCore
+                                                 uses the driver on the disk itself)
+  ExFatDxeLegacy.efi                             exFAT disks in the boot picker
+
+Do this BEFORE you make a stick.
+
+ADD YOURSELF, all optional
+Put a part in the folder "My Own Parts" beside this text, then run "Get The Missing Parts.command" again.
+It copies the part to every place that needs it and switches it on.
+  AppleBCM5787MEthernet.kext       5920G: wired network on 10.4 and 10.5. An old community build of Apple's
+                                   driver (version 2.1.0d21, 2008). Search for its name on Hackintosh forums.
+  AppleBCM5787MEthernet-T8.kext    the same driver under this name, for the 10.4 set-ups in the EFI folder
+  SimpleHDA.kext                   sound on macOS 26: github.com/laobamac/SimpleHDA, Releases. Without it choose
+                                   "Other sound driver" in Install Acer EFI, which is included.
+  SimpleBCM.kext                   optional Wi-Fi on macOS 14 to 26 for some Broadcom cards
+  AppleHDADisabler-Leopard.kext    optional on 10.5, only if Apple's own sound driver gets in the way
+  AppleACPIPlatform-135-Apple1067.kext, IOPCIFamily-261-Apple1067.kext
+                                   from Mac OS X 10.6.7, only for the "rollback" set-ups on 10.6.8
+  NVDAResmanTesla.kext, NVDANV50HalTesla.kext
+                                   from macOS 10.13.6, only for the optional screen driver on 10.14 and 10.15
+Files taken from a macOS you own are for your own laptop. Please don't pass them on.
+
+LEFT OUT WITHOUT A REPLACEMENT HERE
+  AirPlay Speaker (10.6.8)         it contains a key that belongs to Apple. Its page in the settings pane stays hidden.
+  Graphics patches, macOS 11+      use OpenCore Legacy Patcher itself: dortania.github.io/OpenCore-Legacy-Patcher
+                                   Choose "Graphics acceleration" in Install Acer EFI, then "Post-Install Root Patch"
+                                   in the Patcher. Never let the Patcher build or install its own OpenCore here.
+  NVIDIA Web Driver (10.13.6)      from NVIDIA; not needed for the graphics chips these laptops came with
+  Rescue EFI, wallpapers, the previous picker theme
+
+parts.tsv lists every set-up with the entries that wait for a part. homes.tsv says which folders a part goes in.
+sources.tsv has the exact address and checksum of everything the command gets.

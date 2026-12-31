@@ -1,0 +1,34 @@
+Build VoodooSDHC-5920G.kext from the EDP VoodooSDHC 1.1.2 (rev 20110208) binary.
+
+Target: Ricoh R5C822 SD host (1180:0822 rev 22) at 09.1 behind 1E.0 on the Aspire 5920G,
+OS X 10.6.3-10.7.5, x86_64 only.
+
+Every patch checks the original bytes first and refuses to run on anything else.
+Addresses are x86_64-slice offsets (__TEXT vmaddr 0 == file offset 0).
+
+  P1 parseCSD: SDHC/SDXC (CSD v2) C_SIZE was decoded from the wrong bytes
+     ((R1>>24)|((R1&0xff0000)>>8)|((R2&0x3f)<<16)), so every SDHC card got a bogus
+     capacity. Now C_SIZE=(R1>>8)&0x3fffff and maxBlock=(C_SIZE+1)*1024-1 (last LBA,
+     same meaning as the v1 path).
+  P2 setup: drop the per-setup dumpRegs() register dump (log spam on every wake);
+     the dead dumpRegs body supplies the code caves used below.
+  P3 setup / P4 reportMediaState: the ResetAll spin `while (SoftwareReset)` never
+     ended if the function read back 0xFF (BAR not decoded yet after S3). Now it also
+     stops on 0xFF, with PAUSE in the loop.
+  P5 setPowerState(0): disable the 1 s card-poll timer before taking the I/O lock,
+     so the poll cannot touch the controller while it powers down or before PCI
+     config is restored on wake (the long-standing VoodooSDHC wake hang).
+  P6 setPowerState(on): re-enable the timer before re-arming it.
+  P7 start: the SDMA bounce buffer came from withCapacity(64K, InOut, contiguous)
+     with no physical limit, and its physical address is stored as 32 bits. This
+     machine remaps RAM above 4 GB, so the buffer is now allocated with
+     inTaskWithPhysicalMask(kernel_task, InOut|Contiguous, 64K, 0xFFFFF000).
+     Adds undefined symbols _kernel_task (kpi.mach) and
+     IOBufferMemoryDescriptor::inTaskWithPhysicalMask (kpi.iokit), one __got slot
+     with an extern UNSIGNED reloc, and retargets the old BRANCH reloc.
+
+Source binary: OSXLatitude/EDP kextpacks/USB/VoodooSDHC 1.1.2 (rev 20110208), x86_64 slice only.
+  P8 run-time class name VoodooSDHC -> AppleSDXC (__cstring 0x34dd, used only by the three
+     OSMetaClass constructor calls) + IOClass AppleSDXC, so 10.6.8/10.7 System Profiler ->
+     Card Reader lists the reader (SPCardReaderReporter matches class AppleSDXC with
+     Physical Interconnect "Secure Digital"). tools/patch_voodoosdhc_sdxc.py.

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string>CollectLogs</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.acer5920g.collectlogs</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Collect Logs</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.52</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.52</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>10.4.0</string>
+	<key>LSMinimumSystemVersionByArchitecture</key>
+	<dict>
+		<key>i386</key>
+		<string>10.4.0</string>
+		<key>x86_64</key>
+		<string>10.6.0</string>
+	</dict>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>The collected logs are saved to the Desktop when you choose it in the Save to menu.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>The collected logs are saved to your Downloads folder unless you choose another folder.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Needed only when you choose a folder in Documents for the collected logs.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Needed only when you choose a folder in Downloads for the collected logs.</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>Needed only when you choose a folder on a USB stick or external disk for the collected logs.</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>Needed only when you choose a folder on a network share for the collected logs.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Collect Logs tells Growl, when Growl is running, that the logs are collected.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSRequiresAquaSystemAppearance</key>
+	<false/>
+	<key>NSSupportsAutomaticGraphicsSwitching</key>
+	<true/>
+	<key>AcerBuildFlavour</key>
+	<string>release</string><!-- AcerBuildFlavour -->
+</dict>
+</plist>

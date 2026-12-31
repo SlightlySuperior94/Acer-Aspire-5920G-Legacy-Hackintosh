@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.laptops5920g.AirPortAtheros.AR928x</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>AirPortAtheros-AR928x-Injector</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.0</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>Atheros AR9285 AR9287 (Atheros40)</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.driver.AirPort.Atheros40</string>
+			<key>IOClass</key>
+			<string>AirPort_AtherosNewma40</string>
+			<key>IOMatchCategory</key>
+			<string>IODefaultMatchCategory</string>
+			<key>IONameMatch</key>
+			<array>
+				<string>pci168c,2b</string>
+				<string>pci168c,2e</string>
+			</array>
+			<key>IOProbeScore</key>
+			<integer>600</integer>
+			<key>IOProviderClass</key>
+			<string>IOPCIDevice</string>
+		</dict>
+		<key>Atheros AR9285 AR9287 (Atheros9388, 10.6)</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.driver.AirPort.Atheros9388</string>
+			<key>IOClass</key>
+			<string>AirPort_AtherosNewma40</string>
+			<key>IOMatchCategory</key>
+			<string>IODefaultMatchCategory</string>
+			<key>IONameMatch</key>
+			<array>
+				<string>pci168c,2b</string>
+				<string>pci168c,2e</string>
+			</array>
+			<key>IOProbeScore</key>
+			<integer>590</integer>
+			<key>IOProviderClass</key>
+			<string>IOPCIDevice</string>
+		</dict>
+	</dict>
+	<key>NSHumanReadableCopyright</key>
+	<string>Codeless (21 Nov 2026): Atheros AR9285 / AR9287 (168c:002b / 002e) on Apple AirPort_AtherosNewma40. 10.6.8: AirPortAtheros9388 426.35.3; 10.7 - 10.13: AirPortAtheros40 (505.67.1 lists 30, 2a; 600.72.2 lists 30, 2a, 1c, 23, 24); 10.14 - 24: OCLP IO80211ElCap AirPortAtheros40 700.74.5; 26: OCLP AirPortAtheros40-Tahoe 700.74.5 (same bundle id). Same personalities as RehabMan ProBookAtheros 1.0.3 (toleda ARPT). EXPERIMENTAL on these laptops.</string>
+	<key>OSBundleRequired</key>
+	<string>Network-Root</string>
+</dict>
+</plist>

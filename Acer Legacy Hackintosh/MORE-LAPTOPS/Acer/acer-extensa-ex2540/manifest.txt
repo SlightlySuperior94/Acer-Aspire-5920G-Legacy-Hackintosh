@@ -1,0 +1,1 @@
+7586762a012ecddeb71486fb605fe32bb20345e7 7848 OC/Kexts/IntelBluetoothInjector.kext/Contents/Info.plist

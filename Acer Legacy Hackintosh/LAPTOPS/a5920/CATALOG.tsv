@@ -1,0 +1,14 @@
+# path	kind	model	group	name	purpose	darwin_min	darwin_max	build  (config_range_gate.py --auto --write-catalogs: only configs that pass the range gate)
+LAPTOPS/a5920/EFI/config-alc-oldmic.plist	installed	mbp41	rollback	macOS 10.6 - 10.11: Sound: microphone before 23 Dec	The normal start-up with the internal microphone as it was before the clearer voice and noise reduction.	10	15	both
+LAPTOPS/a5920/EFI/config-installed-mkext-alc-oldmic.plist	installed-mkext	mbp41	rollback	macOS 10.6 - 10.11: Sound: microphone before 23 Dec (kernel cache)	The kernel cache start-up with the internal microphone as it was before the clearer voice and noise reduction.	10	15	both
+LAPTOPS/a5920/EFI/config-installed-mkext.plist	installed-mkext	mbp41	standard	macOS 10.6 - 10.11: Installed system (kernel cache)	Starts through the kernel cache (Mkext / prelinked kernel).	10	15	both
+LAPTOPS/a5920/EFI/config-installer.plist	installer	mbp41	standard	macOS 10.6 - 10.11: Installer (USB stick)	For a stick that holds a macOS installer.	10	15	both
+LAPTOPS/a5920/EFI/config.plist	installed	mbp41	standard	macOS 10.6 - 10.11: Installed system	The normal start-up for this laptop.	10	15	both
+LAPTOPS/a5920/LEOPARD/config-installer.plist	installer	mbp41	standard	macOS 10.5: Installer (USB stick)	For a stick that holds a macOS installer.	9	9	both
+LAPTOPS/a5920/LEOPARD/config.plist	installed	mbp41	standard	macOS 10.5: Installed system	The normal start-up for this laptop.	9	9	both
+LAPTOPS/a5920/MOUNTAINLION-ELCAPITAN/config-alc-oldmic.plist	installed	mbp41	rollback	macOS 10.8 - 10.11: Sound: microphone before 23 Dec	The normal start-up with the internal microphone as it was before the clearer voice and noise reduction.	12	15	both
+LAPTOPS/a5920/MOUNTAINLION-ELCAPITAN/config-installer.plist	installer	mbp41	standard	macOS 10.8 - 10.11: Installer (USB stick)	For a stick that holds a macOS installer.	12	15	both
+LAPTOPS/a5920/MOUNTAINLION-ELCAPITAN/config.plist	installed	mbp41	standard	macOS 10.8 - 10.11: Installed system	The normal start-up for this laptop.	12	15	both
+LAPTOPS/a5920/SIERRA-TAHOE/config-alc-oldmic.plist	installed	mbp41	rollback	macOS 10.12 - 26: Sound: microphone before 23 Dec	The normal start-up with the internal microphone as it was before the clearer voice and noise reduction.	16	25	both
+LAPTOPS/a5920/SIERRA-TAHOE/config-oclp-rootpatch.plist	installed	mbp41	hardware	macOS 10.12 - 26: Graphics acceleration (root patch)	Lowers SIP so Graphics & Root Patches can install this laptop's graphics, Wi-Fi, USB 1.1 and audio patches.	20	25	both
+LAPTOPS/a5920/SIERRA-TAHOE/config.plist	installed	mbp41	standard	macOS 10.12 - 26: Installed system	The normal start-up for this laptop.	16	25	both

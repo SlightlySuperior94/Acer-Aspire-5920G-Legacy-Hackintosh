@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.aspire5920g.DeviceNames</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>AspireDeviceNames</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.2.0</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>1.2.0</string>
+	<key>OSBundleRequired</key>
+	<string>Root</string>
+	<key>#comment</key>
+	<string>Names the BCM2045 only. The Suyin camera keeps the product string in its own descriptor.</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>BCM2045-IOUSB</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.driver.AppleUSBMergeNub</string>
+			<key>IOClass</key>
+			<string>AppleUSBMergeNub</string>
+			<key>IOProviderClass</key>
+			<string>IOUSBDevice</string>
+			<key>IOProbeScore</key>
+			<integer>10000</integer>
+			<key>idVendor</key>
+			<integer>2652</integer>
+			<key>idProduct</key>
+			<integer>8449</integer>
+			<key>USB Product Name</key>
+			<string>Broadcom BCM2045 Bluetooth</string>
+			<key>IOProviderMergeProperties</key>
+			<dict>
+				<key>USB Product Name</key>
+				<string>Broadcom BCM2045 Bluetooth</string>
+			</dict>
+		</dict>
+	</dict>
+</dict>
+</plist>

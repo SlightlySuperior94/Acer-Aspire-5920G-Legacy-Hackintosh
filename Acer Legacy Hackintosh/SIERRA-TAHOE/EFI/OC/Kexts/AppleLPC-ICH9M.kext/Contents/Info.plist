@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.aspire5920g.AppleLPCICH9M</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>AppleLPC-ICH9M</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.0</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>ICH9M LPC</key>
+		<dict>
+			<key>#Note</key>
+			<string>Codeless: AppleLPC for the ICH9M / ICH9M-E LPC bridge (8086:2919 / 2917, Montevina GM45 / PM45 laptops). AppleLPC 1.6.0 (10.7.5) lists 2916 (ICH9R) but not the mobile parts. Without it: "LPC device initialization failed".</string>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.driver.AppleLPC</string>
+			<key>IOClass</key>
+			<string>AppleLPC</string>
+			<key>IONameMatch</key>
+			<array>
+				<string>pci8086,2919</string>
+				<string>pci8086,2917</string>
+			</array>
+			<key>IOProbeScore</key>
+			<integer>8000</integer>
+			<key>IOProviderClass</key>
+			<string>IOPCIDevice</string>
+		</dict>
+	</dict>
+	<key>OSBundleRequired</key>
+	<string>Root</string>
+</dict>
+</plist>

@@ -1,0 +1,56 @@
+# wfh-needs.txt - what wfh-check.sh knows about each Wowfunhappy patch (versions and system ranges are in extra-apps-catalog.txt).
+# U|lo|before|kind|test|id|name   Apple updates, per system. kind: point (last point release) or sec (last security update).
+#   test: pv = the system is older than "before"; build:<b> = the build is older than b; rcpt:<id> = that receipt is missing.
+#   id = the row id in Legacy Software Update.
+# W|id|probe|argument|waits for|restart (0 none, 1 restart, 2 log out)
+#   probe: rcpt = package receipt; ver = CFBundleVersion of a bundle; short = CFBundleShortVersionString; there = no version to read;
+#   date = the date of its newest file.
+#   waits for: sec = the point release and the security update, because that update replaces files this patch changes;
+#   point = the point release only (needed anyway when the catalog's range starts there); none = nothing.
+# B|id|only if this exists|file|text   broken when the first is there and the file no longer holds the text.
+#   Measured from Apple's package file lists and Wowfunhappy's packages, 23 Dec 2026.
+U|10.6|10.6.8|point|pv|zzz041-98179|Mac OS X 10.6.8 Combo Update
+U|10.6.8|10.7|sec|rcpt:com.apple.pkg.update.security.10.6.8.10K1136.2013.004|zzz041-91751|Security Update 2013-004
+U|10.7|10.7.5|point|pv|041-98167|Mac OS X 10.7.5 Combo Update
+U|10.8|10.8.5|point|pv|041-84782|OS X 10.8.5 Combo Update
+U|10.8.5|10.9|sec|rcpt:com.apple.pkg.update.security.10.8.5.12F2560.2015.006|zzz041-88224|Security Update 2015-006
+U|10.9|10.9.5|point|pv|041-84840|OS X 10.9.5 Combo Update
+U|10.9.5|10.10|sec|build:13F1911|zzz041-88446|Security Update 2016-004
+W|aquatransport|rcpt|Wowfunhappy.AquaTransport|sec|1
+W|aquawebkit|rcpt|Wowfunhappy.AquaWebKitFrameworks|point|1
+W|imageioplus|rcpt|Wowfunhappy.ImageIOPlus|sec|1
+W|emoji|rcpt|Wowfunhappy.MavericksEmojiUpdate|point|2
+W|mailsec|ver|/Library/Mail/Bundles/MailSecFix.mailbundle|point|0
+W|openssh|rcpt|Wowfunhappy.openssh|sec|0
+W|qtxmod|short|/Applications/QuickTime Player 10.2.app|point|0
+W|wfhcomponents|ver|/Library/QuickTime/WFH HEVC.component|point|0
+W|flip4mac|ver|/Library/QuickTime/Flip4Mac WMV.component|point|0
+W|mip|rcpt|com.Wowfunhappy.MavMIP|point|2
+W|snowlook|ver|/usr/share/mip/bundles/SnowLeopardWindows.bundle|point|2
+W|mippack|ver|/usr/share/mip/bundles/ArchiveUtilityPlus.bundle|point|2
+W|mediasubs|ver|/Library/PreferencePanes/MediaSubscriptions.prefPane|point|0
+W|downloadvideo|date|/Library/Services/Download Video.workflow|point|0
+W|nnwlite|short|/Applications/NetNewsWire Lite.app|point|0
+W|bgremover|ver|/Library/Automator/Remove Image Backgrounds.action|point|0
+W|claude|date|/Applications/Claude.app|point|0
+W|googlemaps|date|/Applications/Google Maps.app|point|0
+W|slack|date|/Applications/Slack.app|point|0
+W|wolframalpha|date|/Applications/WolframAlpha.app|point|0
+W|autoimage|short|/Applications/Auto Image.app|none|0
+W|transmission|short|/Applications/Transmission.app|none|0
+W|syncthing|short|/Applications/Syncthing.app|none|0
+W|openemu|date|/Applications/OpenEmu.app|none|0
+W|dolphin|short|/Applications/Dolphin.app|none|0
+W|citra|date|/Applications/Citra.app|none|0
+W|water|short|/Applications/Water.app|none|0
+W|mousebuttons|short|/Library/PreferencePanes/MouseButtons.prefPane|none|0
+W|chromiumdl|short|/Library/PreferencePanes/Chromium Legacy Downloader.prefPane|none|0
+B|aquatransport|/usr/share/aquatransport/aquatransport.dylib|/System/Library/Frameworks/Security.framework/Versions/A/Security|/usr/share/aquatransport/aquatransport.dylib
+B|mediasubs|/Library/PreferencePanes/MediaSubscriptions.prefPane/Contents/Resources/deno|/usr/local/lib/libMavericksLegacySystem.B.dylib|__TEXT
+B|aquawebkit|/System/Library/Frameworks/WebKit.framework/Versions/A/Frameworks/WebKitLegacy.framework|/System/Library/Frameworks/WebKit.framework/Versions/A/WebKit|WebKitLegacy
+B|imageioplus|/System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libImageIOPlus.dylib|/System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libPng.dylib|libImageIOPlus
+B|openssh|/var/backups/vanilla-openssh|/usr/bin/ssh|mlkem768x25519-sha256
+B|snowlook|/usr/share/mip/bundles/WFHDock.bundle|/usr/share/mip/bundles/WFHDock.bundle/Contents/Info.plist|-acer-launchpad
+B|mippack|/usr/share/mip/bundles/WFHDock.bundle|/usr/share/mip/bundles/WFHDock.bundle/Contents/Info.plist|-acer-launchpad
+B|snowlook|/usr/share/mip/bundles/SnowLeopardScrollBars.bundle|/usr/share/mip/bundles/SnowLeopardScrollBars.bundle/Contents/Info.plist|acer-takes-this-out
+B|mippack|/usr/share/mip/bundles/SnowLeopardScrollBars.bundle|/usr/share/mip/bundles/SnowLeopardScrollBars.bundle/Contents/Info.plist|acer-takes-this-out

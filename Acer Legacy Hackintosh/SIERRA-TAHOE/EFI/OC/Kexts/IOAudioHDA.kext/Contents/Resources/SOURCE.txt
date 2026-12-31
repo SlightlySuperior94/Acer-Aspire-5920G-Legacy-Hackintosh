@@ -1,0 +1,4 @@
+IOAudioHDA 2.0.1, unchanged release build (IOAudioHDA-2.0.1.zip) by chris1111
+Source: https://github.com/chris1111/IOAudioHDA tag v2.0.1, commit b5a6606 (GPL-3.0, LICENSE.txt)
+Contains Apple's IOAudioFamily 740.1 (APSL 2.0, IOAudioFamily-APPLE_LICENSE.txt)
+Start-up argument that switches it off: -iahdaoff

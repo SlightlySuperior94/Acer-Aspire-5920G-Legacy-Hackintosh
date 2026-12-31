@@ -1,0 +1,47 @@
+# id|sdboot|reader (sd_boot.py: yes = class 0805 SDHCI reader, the EDK2 SD drivers can read it; unproven)
+a5920g|yes|1180:0822 Ricoh R5C822 SD (the 5920G)
+a4720g|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+a4920g|yes|1217:7120 Integrated MMC/SD Controller
+a4930g|yes|197b:2381 Standard SD Host Controller
+a5315|no|no built-in reader found
+a5720g|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+a5720g-ati|no|no built-in reader found
+a5730g|no|no built-in reader found
+a5920|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+a5920g-ati|no|no built-in reader found
+a5930g|yes|197b:2381 Standard SD Host Controller
+a5935g|yes|197b:2381 Standard SD Host Controller
+a6920g|yes|197b:2381 Standard SD Host Controller
+a6920g-ati|no|no built-in reader found
+a6930g|no|no built-in reader found
+a6930g-ati|no|no built-in reader found
+a6935g|yes|197b:2381 Standard SD Host Controller
+a7730g|yes|197b:2381 Standard SD Host Controller
+a7738g|no|no built-in reader found
+a8730g|no|0bda:0158 Realtek USB2.0-CRW (USB, EHCI 2-4)
+a8730g-ati|no|no built-in reader found
+a8920g|yes|197b:2381 Standard SD Host Controller
+a8920g-ati|no|no built-in reader found
+a8930g|yes|197b:2381 Standard SD Host Controller
+gpu-cards|no|no built-in reader found
+i1318|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+i1420|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+i1520|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+i1525|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+i1720|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+ld530|yes|1217:7135 Cardbus bridge
+ld630|yes|1217:7135 Cardbus bridge
+ld830|yes|1217:7135 Cardbus bridge
+s1535|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+s1537|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+s1555|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+s1735|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+s1737|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+tl505|no|no built-in reader found
+v1310|yes|1217:7120 Integrated MMC/SD Controller
+v1400|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+v1500|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+v1510|yes|1217:7120 Integrated MMC/SD Controller
+v1700|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+xm1330|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter
+xm1530|yes|1180:0822 R5C822 SD/SDIO/MMC/MS/MSPro Host Adapter

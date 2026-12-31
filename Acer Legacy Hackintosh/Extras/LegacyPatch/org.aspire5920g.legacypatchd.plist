@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>org.aspire5920g.legacypatchd</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Library/Application Support/LegacyPatch/legacypatch</string>
+		<string>auto</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>LowPriorityIO</key>
+	<true/>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>StandardOutPath</key>
+	<string>/Library/Application Support/LegacyPatch/last-auto.txt</string>
+	<key>StandardErrorPath</key>
+	<string>/Library/Application Support/LegacyPatch/last-auto.txt</string>
+</dict>
+</plist>

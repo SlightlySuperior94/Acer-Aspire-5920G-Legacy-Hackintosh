@@ -1,0 +1,37 @@
+#!/bin/sh
+# legacypatch 0.4.9: starts the engine (legacypatch.x86_64 beside this file: x86_64, OS X 10.6 or later).
+# On 10.4/10.5 or a 32-bit-only CPU the engine cannot start, and there is nothing to root patch on those
+# systems anyway (root patches are macOS 11+, Mavericks Forever items 10.9), so this answers in the engine's own form.
+PATH=/usr/bin:/bin:/usr/sbin:/sbin; export PATH
+SWV=/usr/bin/sw_vers
+SYSCTL=/usr/sbin/sysctl
+case "$0" in */*) d=${0%/*} ;; *) d=. ;; esac
+v=$($SWV -productVersion 2>/dev/null); b=$($SWV -buildVersion 2>/dev/null)
+old=
+case "$v" in 10.[0-5]|10.[0-5].*) old=1 ;; esac
+[ "$($SYSCTL -n hw.cpu64bit_capable 2>/dev/null)" = 0 ] && old=1
+[ -z "$old" ] && exec "$d/legacypatch.x86_64" "$@"
+[ $# -eq 0 ] && { echo "legacypatch 0.4.9: needs OS X 10.6 or later on a 64-bit CPU" >&2; exit 2; }
+m=$($SYSCTL -n hw.model 2>/dev/null)
+json=; for a in "$@"; do [ "$a" = "--json" ] && json=1; done
+why="root patching runs on macOS 11 - 26 (OCLP's range)"
+case "$1" in
+detect|status)
+	if [ -n "$json" ]; then
+		printf '{\n  "engine": "0.4.9", "oclp": "3.0.0", "psp": "2.0.14",\n  "os": "%s", "build": "%s", "model": "%s", "avx2": 0, "applealc": 0,\n  "sets": [],\n  "patched": 0\n}\n' "$v" "$b" "$m"
+	else
+		printf 'LP:engine=0.4.9\nLP:oclp=3.0.0\nLP:psp=2.0.14\nLP:os=%s\nLP:build=%s\nLP:model=%s\nLP:avx2=0\nLP:applealc=0\nLP:patched=0\n' "$v" "$b" "$m"
+	fi
+	exit 0 ;;
+validate)
+	if [ -n "$json" ]; then printf '{ "ready": 0, "check_host_os": "fail:%s" }\n' "$why"
+	else printf 'LP:check_host_os=fail:%s\nLP:ready=0\n' "$why"; fi
+	exit 1 ;;
+patch|unpatch|repatch-after-update|prepare-update)
+	r="nothing to patch on macOS $v: $why"; rc=1 ;;
+mf)
+	case " $* " in *" apply "*|*" undo "*|*" wanted "*) r="Mavericks Forever items are for OS X 10.9"; rc=1 ;; *) r="nothing to patch on macOS $v"; rc=0 ;; esac ;;
+*)	r="nothing to patch on macOS $v"; rc=0 ;;
+esac
+if [ -n "$json" ]; then printf '{ "result": "%s" }\n' "$r"; else echo "LP:result=$r"; fi
+exit $rc

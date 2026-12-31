@@ -1,0 +1,5 @@
+VoodooHDA.prefPane 1.2 (org.voodoo.VoodooHDA), universal i386 + x86_64, minimum OS 10.6 (LC_VERSION_MIN_MACOSX).
+From "VoodooHDA 2.9.2 Clover-V15.pkg" (github.com/chris1111/VoodooHDA-2.9.0-Clover-V12), sub-package prefpane.pkg,
+unmodified. Talks to IOService class VoodooHDADevice through VoodooHDAUserClient (both present in VoodooHDA-5920G 2.9.0d10).
+Imports checked against 10.6: only objc_retain is newer and it is weak-imported (ARC-lite); the nib uses only 10.6 AppKit
+classes (NSSlider, NSPopUpButton, NSButton, NSTextField).

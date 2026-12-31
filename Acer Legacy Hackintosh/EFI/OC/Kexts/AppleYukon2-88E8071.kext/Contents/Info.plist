@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.aspire5920g.AppleYukon2.88E8071</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>AppleYukon2-88E8071</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.0</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>Yukon-88E8071</key>
+		<dict>
+			<key>#Note</key>
+			<string>Codeless: Apple Yukon-2 (com.apple.iokit.AppleYukon2, class yukon2osx) for the Marvell 88E8071 / 88E8072 (Yukon Extreme, 11ab:436b / 436c) in the Acer Aspire 5930 / 5730. Same personality as Apple's own Yukon-88E804A (0x4365, 88E8070, the same Yukon Extreme chip family), 10.5.8 - 10.9.5. EXPERIMENTAL: not run on that hardware.</string>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.iokit.AppleYukon2</string>
+			<key>EnableLowPwr</key>
+			<integer>1</integer>
+			<key>IOClass</key>
+			<string>yukon2osx</string>
+			<key>IOPCIPrimaryMatch</key>
+			<string>0x436b11ab 0x436c11ab</string>
+			<key>IOProviderClass</key>
+			<string>IOPCIDevice</string>
+			<key>MACNumber</key>
+			<integer>1</integer>
+			<key>Model</key>
+			<string>Yukon Gigabit Adapter 88E8071 Singleport Copper SA</string>
+			<key>NetworkNumber</key>
+			<integer>1</integer>
+			<key>RxDeadman</key>
+			<integer>0</integer>
+			<key>RxRingGrowOnPause</key>
+			<integer>10</integer>
+			<key>RxRingSize</key>
+			<integer>0</integer>
+			<key>RxRingSize_100MBit</key>
+			<integer>128</integer>
+			<key>RxRingSize_10MBit</key>
+			<integer>64</integer>
+			<key>RxRingSize_GigaBit</key>
+			<integer>256</integer>
+			<key>TxRingSize</key>
+			<integer>256</integer>
+			<key>Vendor</key>
+			<string>Marvell</string>
+		</dict>
+	</dict>
+	<key>OSBundleRequired</key>
+	<string>Network-Root</string>
+</dict>
+</plist>

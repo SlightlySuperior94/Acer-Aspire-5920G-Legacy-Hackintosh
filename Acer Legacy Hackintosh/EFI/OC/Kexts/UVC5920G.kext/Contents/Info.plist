@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleExecutable</key>
+	<string>UVC5920G</string>
+	<key>CFBundleGetInfoString</key>
+	<string>1.4.1 Crystal Eye webcam: 10.6 - 10.10 Lion recipe (stock list + 640x480 held at 15 fps + alt 4 steering; 10.10 falls back to vga15 without the hook), PROBE / COMMIT prime (again after a full wake on 10.6 - 10.9), Camera Service for the pane (loads from the camera probe)</string>
+	<key>CFBundleIdentifier</key>
+	<string>as.acer5920g.UVC5920G</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>UVC5920G</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.4.1</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>1.4.1</string>
+	<key>AcerBuildFlavour</key>
+	<string>RELEASE</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>UVC5920G a101</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>as.acer5920g.UVC5920G</string>
+			<key>IOClass</key>
+			<string>UVC5920G</string>
+			<key>IOProbeScore</key>
+			<integer>100000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBDevice</string>
+			<key>idProduct</key>
+			<integer>41217</integer>
+			<key>idVendor</key>
+			<integer>1614</integer>
+		</dict>
+		<key>UVC5920G Camera Service</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>as.acer5920g.UVC5920G</string>
+			<key>IOClass</key>
+			<string>UVC5920GCtl</string>
+			<key>IOMatchCategory</key>
+			<string>UVC5920GCtl</string>
+			<key>IOProviderClass</key>
+			<string>IOResources</string>
+			<key>IOResourceMatch</key>
+			<string>UVC5920GCamera</string>
+		</dict>
+		<key>UVC5920G a103</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>as.acer5920g.UVC5920G</string>
+			<key>IOClass</key>
+			<string>UVC5920G</string>
+			<key>IOProbeScore</key>
+			<integer>100000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBDevice</string>
+			<key>idProduct</key>
+			<integer>41219</integer>
+			<key>idVendor</key>
+			<integer>1614</integer>
+		</dict>
+	</dict>
+	<key>OSBundleLibraries</key>
+	<dict>
+		<key>com.apple.iokit.IOUSBFamily</key>
+		<string>1.8</string>
+		<key>com.apple.kpi.iokit</key>
+		<string>10.0</string>
+		<key>com.apple.kpi.libkern</key>
+		<string>10.0</string>
+		<key>com.apple.kpi.mach</key>
+		<string>10.0</string>
+	</dict>
+</dict>
+</plist>
