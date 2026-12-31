@@ -5,7 +5,7 @@ Leaves out what may not be shared, switches its config entries off and writes th
 puts neutral serial templates in, draws the icons, seals the apps again. The full package is only read."""
 import os, sys, re, shutil, plistlib, hashlib, zipfile, collections, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE]
-import icons, reseal
+import icons, reseal, fixes
 from patch_hpet import hpet_entries
 from private_words import NAMES, ROM_OLD       # your own names and serials to take out: NAMES = [(pattern, replacement), ...] as bytes, ROM_OLD = 6 bytes
 src, pool, oczips, out = (os.path.abspath(x) for x in sys.argv[1:5]); assert not os.path.exists(out), 'OUT-DIR exists'
@@ -135,7 +135,7 @@ for turn in range(6):
     if not hits: break
 else: raise SystemExit('sums never settle')
 
-print('icons', icons.run(out))
+print('icons', icons.run(out)); print('fixes', fixes.run(out))
 for b in ('Install Acer EFI.app', 'USB Installer Maker.app', 'Apple Silicon/Install Acer EFI.app', 'Apple Silicon/USB Installer Maker.app', 'Extras/AspireSMC.app', 'Extras/AspireSMC.prefPane',
           'Extras/Acer Setup.app', 'Extras/Collect Logs.app', 'Extras/Legacy Software Update.app', 'Extras/legacy-10.4-10.5/AspireSMC.app', 'Extras/tv-tuner/TV Tuner.app', 'Extras/VoodooHDA.prefPane'):
     print('sealed', reseal.seal(J(out, b)).hex()[:12], b)

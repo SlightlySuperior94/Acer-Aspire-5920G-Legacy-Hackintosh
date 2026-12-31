@@ -54,6 +54,8 @@ jobs:
             if codesign --verify --deep --strict "$a" 2>err.txt; then echo "ok    $a"; else echo "FAULT $a: $(head -1 err.txt)"; bad=1; fi
           done < <(find . \( -name '*.app' -o -name '*.prefPane' \) -prune); rm -f err.txt
           exit $bad
+      - name: Collect Logs holds every file it asks for
+        run: python3 "main/Source/Package/logslist.py" "pkg/Acer Legacy Hackintosh"
       - name: Get The Missing Parts.command
         run: |
           cd "pkg/Acer Legacy Hackintosh"
@@ -71,7 +73,7 @@ jobs:
           cd "pkg/Acer Legacy Hackintosh"; mkdir "$RUNNER_TEMP/windows"; bad=0
           for a in "Install Acer EFI.app" "USB Installer Maker.app" "Extras/Legacy Software Update.app" "Extras/Collect Logs.app" "Extras/AspireSMC.app"; do
             exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$a/Contents/Info.plist")
-            open "$a"; sleep 8
+            open "$a"; sleep 8; if [ "$exe" = InstallAcerEFI ]; then sleep 30; fi
             screencapture -x "$RUNNER_TEMP/windows/$exe.png" || true
             if pgrep -f "/$exe" >/dev/null; then echo "open: $a"; else echo "NOT open: $a"; bad=1; fi
             pkill -f "/$exe" || true; sleep 1

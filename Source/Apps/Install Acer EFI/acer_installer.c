@@ -7860,7 +7860,7 @@ static void build(void) {
 	{                                              /* shots7f I05: "to macOS 27" on 27 (Darwin 25 = macOS 26) */
 		char rel[32] = "", hd[200];
 		int dm = mon_osrelease(rel, sizeof(rel)) == 0 ? atoi(rel) : 0;   /* shots7f E: uname() where 10.4 lacks the sysctl name */
-		snprintf(hd, sizeof(hd), "For the Aspire 5920G and 155 more laptops, Mac OS X 10.4 to macOS %d.", dm >= 26 ? dm + 1 : 26);
+		snprintf(hd, sizeof(hd), "For the Aspire 5920G and Aspire 8730G, Mac OS X 10.4 to macOS %d.", dm >= 26 ? dm + 1 : 26);
 		label(R(100, 36, W - 120, 32), hd, 11.0, 0, uiSecondaryColor());
 	}
 	gInfo = label(R(100, 68, W - 120 - 170, 28), "", 11.0, 0, grey(0.42));
