@@ -52,6 +52,22 @@
 		<data>
 		wae0CHE418im0d6wPRzzfRS10i8=
 		</data>
+		<key>Resources/Collect Logs.app/Contents/Resources/tests/clip.bin</key>
+		<data>
+		hatAHeJeOEfeVz5udKGkZcVdQNw=
+		</data>
+		<key>Resources/Collect Logs.app/Contents/Resources/tests/compat.sh</key>
+		<data>
+		Kr5qgNTRWMwU2M8vNMjRpnpkkS4=
+		</data>
+		<key>Resources/Collect Logs.app/Contents/Resources/tests/gltest.py</key>
+		<data>
+		XRsYAcHTQevK/Eh2Ni/b62buW3Y=
+		</data>
+		<key>Resources/Collect Logs.app/Contents/Resources/tests/hwtest.py</key>
+		<data>
+		PqWluzD3uLPzzoY/AjgLKYDbg4A=
+		</data>
 		<key>Resources/Collect Logs.app/Contents/_CodeSignature/CodeResources</key>
 		<data>
 		+oe8RPBkfKlJO4JrGSndWyqVa8k=
@@ -1330,6 +1346,50 @@
 			<key>hash2</key>
 			<data>
 			CvSLxpjSDY9N0U9xftFjERPp1Y+Yw7vn2pdZT6C9nvo=
+			</data>
+		</dict>
+		<key>Resources/Collect Logs.app/Contents/Resources/tests/clip.bin</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			hatAHeJeOEfeVz5udKGkZcVdQNw=
+			</data>
+			<key>hash2</key>
+			<data>
+			Sr4jLoeGr1lfpHKZOqCnU+4Mkw+Lf6Ge6H6yn+C2dyY=
+			</data>
+		</dict>
+		<key>Resources/Collect Logs.app/Contents/Resources/tests/compat.sh</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			Kr5qgNTRWMwU2M8vNMjRpnpkkS4=
+			</data>
+			<key>hash2</key>
+			<data>
+			I2WCAKFSbCHD4azRvQIEV1/HOGkAEFfTcDgsKJWzu6A=
+			</data>
+		</dict>
+		<key>Resources/Collect Logs.app/Contents/Resources/tests/gltest.py</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			XRsYAcHTQevK/Eh2Ni/b62buW3Y=
+			</data>
+			<key>hash2</key>
+			<data>
+			2is4CPH9cwKyy2h7XhYts3Q6CFDBOjLZWCbb83DuN54=
+			</data>
+		</dict>
+		<key>Resources/Collect Logs.app/Contents/Resources/tests/hwtest.py</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			PqWluzD3uLPzzoY/AjgLKYDbg4A=
+			</data>
+			<key>hash2</key>
+			<data>
+			RzeDFF3hwk27Aj51rZ2/2VYHhNPDAYmzfGNfn+awKNw=
 			</data>
 		</dict>
 		<key>Resources/Collect Logs.app/Contents/_CodeSignature/CodeResources</key>
