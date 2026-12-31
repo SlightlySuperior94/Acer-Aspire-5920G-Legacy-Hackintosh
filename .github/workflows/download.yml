@@ -37,7 +37,7 @@ jobs:
   mac:
     needs: zip
     runs-on: macos-15-intel
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
         with: { path: main, persist-credentials: false }
@@ -56,6 +56,9 @@ jobs:
           exit $bad
       - name: Collect Logs holds every file it asks for
         run: python3 "main/Source/Package/logslist.py" "pkg/Acer Legacy Hackintosh"
+      - name: Collect Logs leaves no account name in its zip
+        timeout-minutes: 20
+        run: bash "main/Source/Package/names_test.sh" "$PWD/pkg/Acer Legacy Hackintosh"
       - name: Get The Missing Parts.command
         run: |
           cd "pkg/Acer Legacy Hackintosh"

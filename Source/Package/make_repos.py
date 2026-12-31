@@ -70,7 +70,7 @@ for r, dd, ff in os.walk(J(P, L)):
         q = os.path.relpath(J(r, f), J(P, L))
         if re.search(r'config-mbp51(-installer|-installed-mkext|-own-drivers|-other-sound)?\.plist$|README\.md$|CATALOG\.tsv$', q): cfg(L + q, J(B, 'Set-ups', q.replace('/', ' - ') if q.endswith('.plist') else q))
 # our own tools that make the package
-for f in ('make_public.py', 'parts_data.py', 'icons.py', 'reseal.py', 'fixes.py', 'logslist.py', 'patch_hpet.py', 'ocv.py', 'compare.py', 'make_repos.py', 'make_zip.py'): shutil.copy(J(os.path.dirname(os.path.abspath(__file__)), f), J(A, 'Source', 'Package', f)) if os.makedirs(J(A, 'Source/Package'), exist_ok=True) is None else 0
+for f in ('make_public.py', 'parts_data.py', 'icons.py', 'reseal.py', 'fixes.py', 'logslist.py', 'patch_hpet.py', 'names_check.py', 'names_test.sh', 'collect_update.py', 'ocv.py', 'compare.py', 'make_repos.py', 'make_zip.py'): shutil.copy(J(os.path.dirname(os.path.abspath(__file__)), f), J(A, 'Source', 'Package', f)) if os.makedirs(J(A, 'Source/Package'), exist_ok=True) is None else 0
 F = J(os.path.dirname(os.path.abspath(__file__)), 'files')
 shutil.copytree(F, J(A, 'Source/Package/files'), ignore=shutil.ignore_patterns('LICENSES'))
 for X in (A, B): shutil.copytree(J(F, 'LICENSES'), J(X, 'LICENSES'))
