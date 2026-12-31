@@ -147,7 +147,7 @@ The finished drivers and apps are in the download on the [Releases page](../../r
 
 ## Help and contributions
 
-Open an [issue](../../issues) and say which system, which processor and which Wi-Fi card you have, and what you changed. A zip from **Collect Logs** helps most, but look through it first. It is made to leave out serial numbers and network names, and you should still check. In 1.0 **the names of the accounts on your Mac are still in it**, in folder paths such as `/Users/name` and in file names. Replace them before the zip goes on the internet.
+Open an [issue](../../issues) and say which system, which processor and which Wi-Fi card you have, and what you changed. A zip from **Collect Logs** helps most, but look through it first. It leaves out serial numbers and network names and writes user1, user2 for the accounts on your Mac, but please still check.
 
 The most useful reports right now: Snow Leopard 10.6.8, anything on 10.12 or newer, and a 5920 with Intel or Radeon graphics.
 
