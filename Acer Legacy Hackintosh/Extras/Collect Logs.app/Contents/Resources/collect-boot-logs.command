@@ -2120,6 +2120,8 @@ CC_PAWK="$CC_HAWK$CC_PMACF
 		if (L ~ /(^|[^A-Za-z])([Uu]ser|USER|[Uu]ser ?[Nn]ame|[A-Za-z]+User(Name)?|USERNAME|SUDO_USER|LOGNAME|[Ll]ogin|UserName|shortUsername|[a-zA-Z]*UserNameKey)\\?["\047]? *(:|=|=>) *[(]?\\?["\047\[<]?$/) return 1
 		if (L ~ /[Uu]ser ["\047\[]$/ && R ~ /^["\047\]]/) return 1
 		if (L ~ /(^|[^A-Za-z])[Uu]ser $/ && R ~ /^( \((uid )?[0-9]|, uid| from [0-9a-f]+[.:]| by \(uid| logged | is not | not )/) return 1
+		if (L ~ /(^|[^A-Za-z])[Uu]ser $/ && L !~ /[Pp]er [Uu]ser $/ && R ~ /^[.,;]?[ \r]*$/) return 1
+		if (L ~ /(create|add|delete|remove|make)_user $/ || (L ~ /(create|add|delete|remove|make)_user ([^ ]+ )+$/ && R ~ /^[ \r]*$/)) return 1      # create_user NAME HOST NAME
 		if (R ~ /^ : (TTY=|PWD=|HOST=|no tty|command not allowed|user NOT|[0-9]+ incorrect|a password is|sorry|problem|unable|\(command)/) return 1
 		if (R ~ /^ to [A-Za-z0-9._-]+ on \/dev\/tty/ || (L ~ / to $/ && R ~ /^ on \/dev\/tty/) || (L ~ /started by $/ && R ~ /^, uid/) || (L ~ /mounted by $/ && R ~ /^\)/) || (L ~ /completed: record "$/ && R ~ /^"/)) return 1
 		if (L ~ /^ *Name : $/ && R ~ /^ *$/) return 1
