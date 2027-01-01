@@ -84,7 +84,7 @@ There are also set-ups for the 5920 with Intel GMA X3100 graphics and for a 5920
 | ✅ Hibernation | 10.9.5 | Saves the memory to the disk and comes back where you were |
 | ✅ Webcam | 10.9 | Photo Booth, QuickTime Player and FaceTime |
 | ✅ SD card reader | 10.6 to 10.11 | |
-| ✅ YouTube with VacuumTube | 10.8 to 10.11 | From Extra Apps in Install Acer EFI. It plays real video, and these four systems are where it runs most steadily |
+| ✅ YouTube with VacuumTube | 10.8 to 10.11 | It plays real video. It is [a separate download](https://github.com/SlightlySuperior94/VacuumTube/releases/tag/old-macs-2.1.3.23), and not in this one yet. These four systems are where it runs most steadily |
 
 | In progress | |
 |---|---|
