@@ -72,23 +72,24 @@ There are also set-ups for the 5920 with Intel GMA X3100 graphics and for a 5920
 
 | Works | On | |
 |---|---|---|
-| ✅ Starting from its own disk | 10.4.10, 10.4.11, 10.5.8, 10.6.8, 10.7.5, 10.9.5, 10.10.5, 10.11.6 | See 10.6.8 under "In progress" |
+| ✅ Starting from its own disk | 10.4.10, 10.4.11, 10.5.8, 10.6.8, 10.7.5, 10.8.5, 10.9.5, 10.10.5, 10.11.6 | See 10.6.8 under "In progress" |
 | ✅ Graphics | 10.6 to 10.11 | Quartz Extreme and Core Image. On 10.4 a plain 1280 × 800 desktop |
-| ✅ Sound | 10.4 to 10.11 | Speakers, subwoofer, volume keys |
+| ✅ Sound | 10.4 to 10.11 | Speakers and volume keys. The subwoofer plays from 10.6 on |
 | ✅ Ethernet | 10.4 to 10.11 | Our own driver from 10.6. On 10.4 and 10.5 it needs [one part you add yourself](docs/NOT-INCLUDED.md) |
 | ✅ Wi-Fi and Bluetooth | 10.6 to 10.11 | With the Wi-Fi card above. AirPods too, with battery levels in the menu bar |
 | ✅ Trackpad and keyboard | 10.4 to 10.11 | Two-finger scrolling everywhere, more gestures on newer systems |
 | ✅ Brightness | 10.4 to 10.11 | |
-| ✅ Battery, fan and temperatures | 10.5 to 10.11 | |
+| ✅ Battery, fan and temperatures | 10.4 to 10.11 | |
 | ✅ Sleep and wake | 10.6 to 10.11 | |
 | ✅ Hibernation | 10.9.5 | Saves the memory to the disk and comes back where you were |
 | ✅ Webcam | 10.9 | Photo Booth, QuickTime Player and FaceTime |
 | ✅ SD card reader | 10.6 to 10.11 | |
+| ✅ YouTube with VacuumTube | 10.8 to 10.11 | From Extra Apps in Install Acer EFI. It plays real video, and these four systems are where it runs most steadily |
 
 | In progress | |
 |---|---|
 | 🟡 Snow Leopard 10.6.8 stopping at start-up | **Fixed, waiting for a test on the laptop.** The cause is a fault in Apple's own AppleHPET driver in 10.5 to 10.7. OpenCore now corrects it while the system starts |
-| 🟡 macOS 10.12 to 26 | They start in a virtual machine with this package and its drivers. None of them was started on the laptop from this package |
+| 🟡 macOS 10.12 to 26 | They start in a virtual machine with this package and its drivers. We have no report of them on the laptop yet |
 | 🟡 Tiger 10.4: Quartz Extreme and Core Image | The desktop works without them. Full graphics on the built-in screen is being worked on |
 | 🟡 Tiger 10.4: webcam and the "e" key | The camera gives a green picture |
 | 🟡 Tiger 10.4 and Leopard 10.5: sleep | They go to sleep and don't wake. Switch sleep off there |
